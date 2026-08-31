@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Smart</title>
+<style>
+:root{
+  --bg:#0E1417;
+  --panel:#141C21;
+  --panel-2:#182129;
+  --line:#25333B;
+  --teal:#5EEAD4;
+  --amber:#F0A73C;
+  --red:#E8657B;
+  --text:#E7EEF0;
+  --text-dim:#8FA1A9;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+/* hex background texture */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(94,234,212,0.05), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(240,167,60,0.05), transparent 45%);
+  pointer-events:none;
+  z-index:0;
+}
+.hexbg{
+  position:fixed; inset:0; z-index:0; opacity:0.35; pointer-events:none;
+}
+header{
+  position:relative; z-index:2;
+  padding:36px 24px 18px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+}
+header .eyebrow{
+  font-family:var(--mono);
+  letter-spacing:.35em;
+  font-size:11px;
+  color:var(--teal);
+  text-transform:uppercase;
+}
+header h1{
+  font-size:clamp(28px,5vw,44px);
+  margin:8px 0 4px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+}
+header h1 span{color:var(--amber);}
+header p.sub{
+  color:var(--text-dim);
+  font-size:13px;
+  margin:0;
+  font-family:var(--mono);
+}
+
+nav.hexnav{
+  position:sticky; top:0; z-index:5;
+  display:flex; justify-content:center; gap:10px;
+  flex-wrap:wrap;
+  padding:14px 12px;
+  background:rgba(14,20,23,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+nav.hexnav button{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  background:var(--panel);
+  color:var(--text-dim);
+  border:1px solid var(--line);
+  padding:10px 18px;
+  clip-path:polygon(10% 0%,90% 0%,100% 50%,90% 100%,10% 100%,0% 50%);
+  cursor:pointer;
+  transition:.18s ease;
+}
+nav.hexnav button:hover{color:var(--text); border-color:var(--teal);}
+nav.hexnav button.active{
+  background:var(--teal);
+  color:#0E1417;
+  font-weight:700;
+  border-color:var(--teal);
+}
+
+main{
+  position:relative; z-index:2;
+  max-width:1080px;
+  margin:0 auto;
+  padding:28px 18px 80px;
+}
+section.pane{display:none; animation:fade .35s ease;}
+section.pane.active{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+.pane-title{
+  display:flex; align-items:baseline; gap:10px;
+  margin-bottom:18px;
+}
+.pane-title .num{
+  font-family:var(--mono); color:var(--amber); font-size:13px;
+}
+.pane-title h2{
+  margin:0; font-size:22px; letter-spacing:-0.01em;
+}
+.pane-desc{color:var(--text-dim); font-size:13px; margin:-10px 0 22px; max-width:640px;}
+
+/* ---------- Overview ---------- */
+.law-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+}
+.law-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:3px solid var(--teal);
+  padding:16px 16px;
+  border-radius:4px;
+}
+.law-card h3{
+  margin:0 0 8px; font-size:14px; color:var(--teal);
+  font-family:var(--mono); letter-spacing:.02em;
+}
+.law-card p{margin:0; font-size:13.5px; line-height:1.55; color:#D5DEE1;}
+.law-card.amber{border-left-color:var(--amber);}
+.law-card.amber h3{color:var(--amber);}
+.law-card.red{border-left-color:var(--red);}
+.law-card.red h3{color:var(--red);}
+
+/* ---------- Diagrams ---------- */
+.diagram-block{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:18px;
+  margin-bottom:20px;
+}
+.diagram-block h3{
+  margin:0 0 4px; font-size:15px;
+}
+.diagram-block .hint{color:var(--text-dim); font-size:12px; margin-bottom:12px;}
+.diagram-controls{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+.diagram-controls button{
+  font-family:var(--mono); font-size:11.5px;
+  background:var(--panel-2); color:var(--text-dim);
+  border:1px solid var(--line); padding:7px 12px; border-radius:20px;
+  cursor:pointer; transition:.15s;
+}
+.diagram-controls button:hover{color:var(--text);}
+.diagram-controls button.on{background:var(--teal); color:#0E1417; border-color:var(--teal); font-weight:700;}
+.diagram-stage{
+  display:flex; align-items:center; justify-content:center;
+  min-height:220px;
+  flex-wrap:wrap; gap:24px;
+}
+.diagram-note{
+  margin-top:10px; font-size:12.5px; color:var(--text-dim); text-align:center;
+  min-height:18px;
+}
+.rx-list{display:flex; flex-direction:column; gap:8px;}
+.rx-item{
+  background:var(--panel-2); border:1px solid var(--line); border-radius:5px;
+  padding:10px 14px; cursor:pointer;
+}
+.rx-item .rx-head{display:flex; justify-content:space-between; align-items:center; font-size:13.5px;}
+.rx-item .rx-body{
+  display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);
+  font-family:var(--mono); font-size:12.5px; color:var(--amber);
+}
+.rx-item.open .rx-body{display:block;}
+.rx-item .arrow{color:var(--text-dim); font-size:11px;}
+
+/* ---------- Mini map ---------- */
+.map-wrap{display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start;}
+.map-nodes{
+  display:flex; flex-wrap:wrap; gap:10px; flex:1 1 300px;
+}
+.map-node{
+  font-family:var(--mono); font-size:12px;
+  background:var(--panel); border:1px solid var(--line);
+  padding:10px 14px; border-radius:20px; cursor:pointer; color:var(--text-dim);
+  transition:.15s;
+}
+.map-node:hover{border-color:var(--teal); color:var(--text);}
+.map-node.active{background:var(--amber); color:#0E1417; border-color:var(--amber); font-weight:700;}
+.map-display{
+  flex:1 1 300px; min-height:220px;
+  background:var(--panel-2); border:1px solid var(--line); border-radius:6px;
+  padding:18px; position:sticky; top:70px;
+}
+.map-display h3{margin:0 0 10px; color:var(--teal); font-size:15px;}
+.map-display p{margin:0; font-size:13.5px; line-height:1.6; color:#D5DEE1;}
+.map-display .placeholder{color:var(--text-dim); font-size:13px; font-style:italic;}
+
+/* ---------- Flash cards ---------- */
+.fc-toolbar{display:flex; gap:10px; align-items:center; margin-bottom:16px; flex-wrap:wrap;}
+.fc-toolbar button{
+  font-family:var(--mono); font-size:12px; background:var(--panel-2); color:var(--text-dim);
+  border:1px solid var(--line); padding:8px 14px; border-radius:5px; cursor:pointer;
+}
+.fc-toolbar button:hover{color:var(--text); border-color:var(--teal);}
+.fc-counter{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-left:auto;}
+.fc-stage{perspective:1400px; max-width:520px; margin:0 auto;}
+.fc-card{
+  position:relative; width:100%; height:280px;
+  cursor:pointer;
+}
+.fc-inner{
+  position:relative; width:100%; height:100%;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  transform-style:preserve-3d;
+}
+.fc-card.flipped .fc-inner{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute; inset:0;
+  backface-visibility:hidden;
+  border-radius:8px;
+  border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  padding:26px; text-align:center; font-size:16px; line-height:1.5;
+}
+.fc-front{background:var(--panel); color:var(--text);}
+.fc-back{background:var(--panel-2); color:var(--teal); transform:rotateY(180deg); font-size:14.5px;}
+.fc-tag{
+  position:absolute; top:12px; left:14px; font-family:var(--mono); font-size:10px;
+  color:var(--text-dim); letter-spacing:.1em;
+}
+
+/* ---------- Quiz ---------- */
+.quiz-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;}
+.quiz-score{font-family:var(--mono); font-size:13px; color:var(--amber);}
+#quizRestart{
+  font-family:var(--mono); font-size:12px; background:var(--panel-2); color:var(--text-dim);
+  border:1px solid var(--line); padding:8px 14px; border-radius:5px; cursor:pointer;
+}
+.qcard{
+  background:var(--panel); border:1px solid var(--line); border-radius:6px;
+  padding:16px 18px; margin-bottom:12px;
+}
+.qcard .qnum{font-family:var(--mono); color:var(--text-dim); font-size:11px;}
+.qcard .qtext{font-size:14.5px; margin:6px 0 12px;}
+.qopts{display:flex; flex-direction:column; gap:8px;}
+.qopt{
+  text-align:left; background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+  padding:9px 12px; border-radius:5px; cursor:pointer; font-size:13px;
+}
+.qopt:hover{border-color:var(--teal);}
+.qopt.correct{background:rgba(94,234,212,0.18); border-color:var(--teal); color:var(--teal); font-weight:700;}
+.qopt.wrong{background:rgba(232,101,123,0.18); border-color:var(--red); color:var(--red);}
+.qopt[disabled]{cursor:default;}
+
+footer{
+  position:relative; z-index:2;
+  text-align:center; padding:28px 16px 40px;
+  border-top:1px solid var(--line);
+  color:var(--text-dim); font-family:var(--mono); font-size:11.5px; letter-spacing:.05em;
+}
+footer b{color:var(--text);}
+
+@media(max-width:640px){
+  .map-display{position:static;}
+}
+</style>
+</head>
+<body>
+
+<svg class="hexbg" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="hexpat" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+      <polygon points="28,0 56,16 56,48 28,64 0,48 0,16" fill="none" stroke="#1C2830" stroke-width="1"/>
+      <polygon points="28,64 56,80 56,112 28,128 0,112 0,80" fill="none" stroke="#1C2830" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#hexpat)"/>
+</svg>
+
+<header>
+  <div class="eyebrow">Aromatic Chemistry Toolkit</div>
+  <h1>STUDY <span>SMART</span></h1>
+  <p class="sub">Benzene &amp; Aromaticity — five focused study modules</p>
+</header>
+
+<nav class="hexnav" id="navBar"></nav>
+
+<main id="main"></main>
+
+<footer>© <span id="yearNow"></span> — All rights reserved to <b>Anmar Taha</b></footer>
+
+<script>
+document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const sections = [
+  {id:'overview', label:'Overview'},
+  {id:'diagrams', label:'Diagrams'},
+  {id:'map', label:'Mini Map'},
+  {id:'cards', label:'Flash Cards'},
+  {id:'quiz', label:'Quiz Bank'}
+];
+const navBar = document.getElementById('navBar');
+sections.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.textContent = s.label;
+  b.dataset.target = s.id;
+  if(i===0) b.classList.add('active');
+  b.onclick = ()=> showSection(s.id);
+  navBar.appendChild(b);
+});
+function showSection(id){
+  document.querySelectorAll('section.pane').forEach(p=>p.classList.toggle('active', p.id===id));
+  document.querySelectorAll('#navBar button').forEach(b=>b.classList.toggle('active', b.dataset.target===id));
+}
+
+const main = document.getElementById('main');
+
+/* ============================================================
+   1. OVERVIEW
+   ============================================================ */
+const overviewData = [
+  {t:"Two Classes of Organics", c:"", txt:"Organic chemistry studies carbon compounds. All organic compounds split into Aliphatic (open-chain, and cyclic compounds resembling them: alkanes, alkenes, alkynes) and Aromatic (benzene and compounds sharing its electronic behaviour)."},
+  {t:"Benzene Basics", c:"", txt:"Molecular formula C6H6. Known since 1825. Kekule proposed the ring in 1865, but a satisfactory structure wasn't generally accepted until ~1931."},
+  {t:"Isomer Number Rule", c:"amber", txt:"Mono-substitution → only 1 product (all 6 H's equivalent). Di-substitution → exactly 3 isomers: ortho (1,2), meta (1,3), para (1,4)."},
+  {t:"Substitution, not Addition", c:"red", txt:"Benzene resists addition (unlike alkenes with Br2, HI, KMnO4) and instead undergoes substitution — the ring system stays intact."},
+  {t:"Heat of Hydrogenation", c:"", txt:"Heat evolved hydrogenating 1 mole of unsaturated compound. Expected (calc.) for 'cyclohexatriene' ≈ 85.8 kcal; benzene's observed value is only 49.8 kcal."},
+  {t:"Resonance Energy = 36 kcal", c:"amber", txt:"The 36 kcal gap between expected and observed heat of hydrogenation is benzene's resonance (stabilization) energy — the source of aromatic properties."},
+  {t:"Bond Length Uniformity", c:"", txt:"All 6 C–C bonds in benzene = 1.39 Å — identical, and intermediate between a single (~1.54 Å) and double (~1.34 Å) bond."},
+  {t:"Resonance (Structural Theory)", c:"red", txt:"Structures that differ only in electron arrangement. Kekule structures I & II are resonance contributors; the true molecule is their hybrid, shown as a hexagon with an inscribed circle."},
+  {t:"Orbital Picture", c:"", txt:"Each carbon is sp2 hybridized, 120° bond angles, fully planar. Six unhybridized p orbitals overlap sideways to form two continuous doughnut-shaped π electron clouds above and below the ring."},
+  {t:"Why Substitution Wins", c:"amber", txt:"Addition would destroy the resonance-stabilized ring (raises energy); substitution preserves the aromatic ring, so it's the favored pathway for electrophiles."},
+  {t:"Hückel's Rule (4n+2)", c:"red", txt:"A cyclic, planar system with continuous overlapping p orbitals is aromatic if π electrons = 4n+2 (n = 0,1,2…) → 2, 6, 10, 14… electrons. 4n electrons (non-integer n) = anti-aromatic."},
+  {t:"5 Key Reactions", c:"", txt:"Nitration (HNO3/H2SO4), Sulfonation (SO3), Halogenation (X2/Fe), Friedel-Crafts Alkylation (RCl/AlCl3), Friedel-Crafts Acylation (RCOCl/AlCl3) — all substitutions."},
+  {t:"Nomenclature", c:"amber", txt:"Prefix + benzene (chlorobenzene) OR special names: toluene (methylbenzene), aniline (aminobenzene), phenol (hydroxybenzene). 2 groups → ortho/meta/para; 3+ groups → numbered locants."}
+];
+function buildOverview(){
+  const wrap = document.createElement('div');
+  wrap.className = 'law-grid';
+  overviewData.forEach(o=>{
+    const card = document.createElement('div');
+    card.className = 'law-card' + (o.c ? ' '+o.c : '');
+    card.innerHTML = `<h3>${o.t}</h3><p>${o.txt}</p>`;
+    wrap.appendChild(card);
+  });
+  return wrap;
+}
+
+/* ============================================================
+   2. INTERACTIVE DIAGRAMS
+   ============================================================ */
+function hexPoints(cx,cy,r){
+  const pts=[];
+  for(let i=0;i<6;i++){
+    const ang = Math.PI/180 * (-90 + i*60);
+    pts.push([cx + r*Math.cos(ang), cy + r*Math.sin(ang)]);
+  }
+  return pts;
+}
+function ringSVG(cx,cy,r,doubleBonds,opts){
+  opts = opts || {};
+  const pts = hexPoints(cx,cy,r);
+  let s = '';
+  for(let i=0;i<6;i++){
+    const [x1,y1]=pts[i], [x2,y2]=pts[(i+1)%6];
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${opts.stroke||'#5EEAD4'}" stroke-width="2.5"/>`;
+    if(doubleBonds && doubleBonds.includes(i)){
+      const mx=(x1+x2)/2, my=(y1+y2)/2;
+      const dx=(mx-cx), dy=(my-cy);
+      const len=Math.sqrt(dx*dx+dy*dy);
+      const ox=dx/len*8, oy=dy/len*8;
+      s += `<line x1="${x1-ox*0.15+ (x2-x1)*0.15}" y1="${y1-oy*0.15+(y2-y1)*0.15}" x2="${x2-ox*0.15-(x2-x1)*0.15}" y2="${y2-oy*0.15-(y2-y1)*0.15}" stroke="${opts.stroke||'#5EEAD4'}" stroke-width="2" transform="translate(${-ox*0.55},${-oy*0.55})"/>`;
+    }
+  }
+  if(opts.circle){
+    s += `<circle cx="${cx}" cy="${cy}" r="${r*0.55}" fill="none" stroke="${opts.stroke||'#F0A73C'}" stroke-width="2.5"/>`;
+  }
+  pts.forEach((p,i)=>{
+    s += `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${opts.stroke||'#5EEAD4'}"/>`;
+    if(opts.subs && opts.subs[i]){
+      const dx=p[0]-cx, dy=p[1]-cy, len=Math.sqrt(dx*dx+dy*dy);
+      const lx = p[0] + dx/len*22, ly = p[1] + dy/len*22;
+      s += `<text x="${lx}" y="${ly}" fill="${opts.subColor||'#E8657B'}" font-size="13" font-family="ui-monospace,monospace" text-anchor="middle" dominant-baseline="middle">${opts.subs[i]}</text>`;
+    }
+  });
+  return `<svg width="${r*2+70}" height="${r*2+50}" viewBox="0 0 ${r*2+70} ${r*2+50}">${s}</svg>`;
+}
+
+function buildDiagrams(){
+  const wrap = document.createElement('div');
+
+  /* --- D1 Kekule / Resonance viewer --- */
+  const d1 = document.createElement('div');
+  d1.className='diagram-block';
+  d1.innerHTML = `<h3>Kekule Resonance Structures</h3>
+    <p class="hint">Toggle between the two Kekule forms and the resonance hybrid.</p>
+    <div class="diagram-controls" id="d1c">
+      <button data-v="1" class="on">Structure I</button>
+      <button data-v="2">Structure II</button>
+      <button data-v="hybrid">Hybrid (real molecule)</button>
+    </div>
+    <div class="diagram-stage" id="d1s"></div>
+    <div class="diagram-note" id="d1n">Alternating double bonds at positions 1-2, 3-4, 5-6.</div>`;
+  wrap.appendChild(d1);
+  function renderD1(v){
+    const stage = d1.querySelector('#d1s');
+    const note = d1.querySelector('#d1n');
+    if(v==='1'){ stage.innerHTML = ringSVG(100,90,65,[0,2,4]); note.textContent='Structure I — double bonds between C1-C2, C3-C4, C5-C6.'; }
+    else if(v==='2'){ stage.innerHTML = ringSVG(100,90,65,[1,3,5]); note.textContent='Structure II — double bonds shifted one position over.'; }
+    else { stage.innerHTML = ringSVG(100,90,65,null,{circle:true,stroke:'#5EEAD4'}); note.textContent='Neither structure alone is real — the hexagon-with-circle represents the delocalized hybrid.'; }
+  }
+  renderD1('1');
+  d1.querySelectorAll('#d1c button').forEach(b=>b.onclick=()=>{
+    d1.querySelectorAll('#d1c button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); renderD1(b.dataset.v);
+  });
+
+  /* --- D2 Energy diagram --- */
+  const d2 = document.createElement('div');
+  d2.className='diagram-block';
+  d2.innerHTML = `<h3>Heat of Hydrogenation — Resonance Energy</h3>
+    <p class="hint">Click a bar to see its value. The gap between benzene's observed and calculated bars is the resonance energy.</p>
+    <div class="diagram-stage" id="d2s"></div>
+    <div class="diagram-note" id="d2n">Click any bar above.</div>`;
+  wrap.appendChild(d2);
+  const bars = [
+    {label:'Cyclohexene', val:28.6, color:'#8FA1A9'},
+    {label:'Cyclohexadiene (obs)', val:55.4, color:'#8FA1A9'},
+    {label:'Benzene (obs)', val:49.8, color:'#5EEAD4'},
+    {label:'"Cyclohexatriene" (calc)', val:85.8, color:'#F0A73C'}
+  ];
+  function renderD2(){
+    const maxV = 90, chartH = 160, chartW = 340;
+    let bx = 20;
+    const bw = 60, gap=20;
+    let svg = `<svg width="${chartW+40}" height="${chartH+50}" viewBox="0 0 ${chartW+40} ${chartH+50}">`;
+    bars.forEach((b,i)=>{
+      const h = (b.val/maxV)*chartH;
+      const x = bx + i*(bw+gap);
+      const y = chartH - h + 20;
+      svg += `<rect data-i="${i}" class="ebar" x="${x}" y="${y}" width="${bw}" height="${h}" fill="${b.color}" rx="3" style="cursor:pointer;"/>`;
+      svg += `<text x="${x+bw/2}" y="${chartH+38}" fill="#8FA1A9" font-size="9.5" font-family="ui-monospace,monospace" text-anchor="middle">${b.label}</text>`;
+      svg += `<text x="${x+bw/2}" y="${y-6}" fill="#E7EEF0" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">${b.val}</text>`;
+    });
+    svg += `</svg>`;
+    d2.querySelector('#d2s').innerHTML = svg;
+    d2.querySelectorAll('.ebar').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const b = bars[el.dataset.i];
+        d2.querySelector('#d2n').textContent = `${b.label}: ${b.val} kcal.` + (b.label.includes('Benzene') ? ' Observed value is 36 kcal below the "cyclohexatriene" prediction — that gap is the resonance energy.' : '');
+      });
+    });
+  }
+  renderD2();
+
+  /* --- D3 Bond length comparator --- */
+  const d3 = document.createElement('div');
+  d3.className='diagram-block';
+  d3.innerHTML = `<h3>C–C Bond Length Comparator</h3>
+    <p class="hint">Click each bond type to compare lengths.</p>
+    <div class="diagram-controls" id="d3c">
+      <button data-v="single" class="on">Single (1.54 Å)</button>
+      <button data-v="double">Double (1.34 Å)</button>
+      <button data-v="benzene">Benzene (1.39 Å)</button>
+    </div>
+    <div class="diagram-stage" id="d3s"></div>`;
+  wrap.appendChild(d3);
+  const bondVals = {single:154, double:134, benzene:139};
+  function renderD3(v){
+    const px = bondVals[v]*2;
+    const color = v==='benzene' ? '#5EEAD4' : (v==='double' ? '#E8657B' : '#8FA1A9');
+    d3.querySelector('#d3s').innerHTML = `
+      <svg width="360" height="90" viewBox="0 0 360 90">
+        <line x1="20" y1="45" x2="${20+px}" y2="45" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
+        ${v==='double' ? `<line x1="20" y1="58" x2="${20+px}" y2="58" stroke="${color}" stroke-width="6" stroke-linecap="round"/>` : ''}
+        <circle cx="20" cy="45" r="7" fill="#E7EEF0"/>
+        <circle cx="${20+px}" cy="45" r="7" fill="#E7EEF0"/>
+        <text x="${20+px/2}" y="30" fill="#E7EEF0" font-size="13" text-anchor="middle" font-family="ui-monospace,monospace">${(bondVals[v]/100).toFixed(2)} Å</text>
+      </svg>`;
+  }
+  renderD3('single');
+  d3.querySelectorAll('#d3c button').forEach(b=>b.onclick=()=>{
+    d3.querySelectorAll('#d3c button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); renderD3(b.dataset.v);
+  });
+
+  /* --- D4 Isomer explorer --- */
+  const d4 = document.createElement('div');
+  d4.className='diagram-block';
+  d4.innerHTML = `<h3>Substitution Isomer Explorer</h3>
+    <p class="hint">See why mono-substitution gives 1 product and di-substitution gives 3.</p>
+    <div class="diagram-controls" id="d4c">
+      <button data-v="mono" class="on">Mono (1 product)</button>
+      <button data-v="ortho">Di — ortho (1,2)</button>
+      <button data-v="meta">Di — meta (1,3)</button>
+      <button data-v="para">Di — para (1,4)</button>
+    </div>
+    <div class="diagram-stage" id="d4s"></div>
+    <div class="diagram-note" id="d4n"></div>`;
+  wrap.appendChild(d4);
+  function renderD4(v){
+    let subs = [null,null,null,null,null,null];
+    let note='';
+    if(v==='mono'){ subs[0]='Y'; note='Any single hydrogen replaced gives the same product — all positions are equivalent.'; }
+    if(v==='ortho'){ subs[0]='Y'; subs[1]='Y'; note='Substituents on adjacent carbons (1,2) = ortho.'; }
+    if(v==='meta'){ subs[0]='Y'; subs[2]='Y'; note='Substituents one carbon apart (1,3) = meta.'; }
+    if(v==='para'){ subs[0]='Y'; subs[3]='Y'; note='Substituents directly across the ring (1,4) = para.'; }
+    d4.querySelector('#d4s').innerHTML = ringSVG(100,90,65,null,{circle:true, subs, subColor:'#F0A73C'});
+    d4.querySelector('#d4n').textContent = note;
+  }
+  renderD4('mono');
+  d4.querySelectorAll('#d4c button').forEach(b=>b.onclick=()=>{
+    d4.querySelectorAll('#d4c button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); renderD4(b.dataset.v);
+  });
+
+  /* --- D5 Reactions list --- */
+  const d5 = document.createElement('div');
+  d5.className='diagram-block';
+  d5.innerHTML = `<h3>Reactions of Benzene</h3>
+    <p class="hint">Click a reaction to reveal its equation.</p>
+    <div class="rx-list" id="d5l"></div>`;
+  wrap.appendChild(d5);
+  const rxData = [
+    {name:'1. Nitration', eq:'C6H6 + HONO2 --H2SO4--> C6H5NO2 (Nitrobenzene) + H2O'},
+    {name:'2. Sulfonation', eq:'C6H6 + HOSO3H --SO3--> C6H5SO3H (Benzenesulfonic acid) + H2O'},
+    {name:'3. Halogenation', eq:'C6H6 + Cl2 --Fe--> C6H5Cl (Chlorobenzene) + HCl   |   C6H6 + Br2 --Fe--> C6H5Br + HBr'},
+    {name:'4. Friedel–Crafts Alkylation', eq:'C6H6 + RCl --AlCl3--> C6H5R (Alkylbenzene) + HCl'},
+    {name:'5. Friedel–Crafts Acylation', eq:'C6H6 + RCOCl --AlCl3--> C6H5COR (A ketone) + HCl'}
+  ];
+  const rxL = d5.querySelector('#d5l');
+  rxData.forEach(r=>{
+    const item = document.createElement('div');
+    item.className='rx-item';
+    item.innerHTML = `<div class="rx-head"><span>${r.name}</span><span class="arrow">▾</span></div><div class="rx-body">${r.eq}</div>`;
+    item.onclick = ()=> item.classList.toggle('open');
+    rxL.appendChild(item);
+  });
+
+  /* --- D6 Orbital toggle --- */
+  const d6 = document.createElement('div');
+  d6.className='diagram-block';
+  d6.innerHTML = `<h3>Orbital Picture Toggle</h3>
+    <p class="hint">Switch between the sigma (σ) skeleton and the delocalized π electron cloud.</p>
+    <div class="diagram-controls" id="d6c">
+      <button data-v="sigma" class="on">σ Skeleton (sp2, 120°)</button>
+      <button data-v="pi">π Electron Cloud</button>
+    </div>
+    <div class="diagram-stage" id="d6s"></div>`;
+  wrap.appendChild(d6);
+  function renderD6(v){
+    if(v==='sigma'){
+      d6.querySelector('#d6s').innerHTML = ringSVG(100,90,65,[0,2,4],{stroke:'#8FA1A9'});
+    } else {
+      d6.querySelector('#d6s').innerHTML = `
+      <svg width="260" height="200" viewBox="0 0 260 200">
+        <ellipse cx="130" cy="70" rx="95" ry="30" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="3 3"/>
+        <ellipse cx="130" cy="130" rx="95" ry="30" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="3 3"/>
+        ${ringSVG(0,0,0).replace('<svg width="70" height="50" viewBox="0 0 70 50">','').replace('</svg>','')}
+        ${(()=>{
+          const pts = hexPoints(130,100,55); let s='';
+          for(let i=0;i<6;i++){const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%6]; s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#F0A73C" stroke-width="2.5"/>`;}
+          pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#F0A73C"/>`);
+          return s;
+        })()}
+      </svg>`;
+    }
+  }
+  renderD6('sigma');
+  d6.querySelectorAll('#d6c button').forEach(b=>b.onclick=()=>{
+    d6.querySelectorAll('#d6c button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); renderD6(b.dataset.v);
+  });
+
+  return wrap;
+}
+
+/* ============================================================
+   3. MINI MAP
+   ============================================================ */
+const mapNodes = [
+  {t:'Aliphatic vs Aromatic', x:'Aliphatic = open-chain compounds and cyclic compounds resembling them (alkanes, alkenes, alkynes). Aromatic = benzene and compounds sharing its electronic behaviour and chemical properties.'},
+  {t:'Kekule Structure', x:'Proposed by August Kekule in 1865: benzene is a six-carbon ring with alternating single and double bonds (C6H6).'},
+  {t:'Isomer Number Rule', x:'Mono-substitution of benzene gives only 1 product (all H equivalent). Di-substitution gives exactly 3 isomers: ortho, meta, para.'},
+  {t:'Resonance', x:'A set of structures differing only in electron arrangement. The real benzene molecule is a hybrid of Kekule structures I and II — not either one alone.'},
+  {t:'Resonance Energy', x:'36 kcal — the difference between benzene\'s observed heat of hydrogenation (49.8 kcal) and the calculated value for hypothetical cyclohexatriene (85.8 kcal).'},
+  {t:'Heat of Hydrogenation', x:'Heat evolved when 1 mole of an unsaturated compound is hydrogenated. Roughly 28–30 kcal per double bond in normal alkenes; benzene deviates sharply from this.'},
+  {t:'Bond Length Uniformity', x:'All six C–C bonds in benzene measure 1.39 Å by X-ray diffraction — equal and intermediate between single (1.54 Å) and double (1.34 Å) bonds.'},
+  {t:'sp2 Hybridization', x:'Each benzene carbon uses three sp2 orbitals (120° bond angles, planar), plus one unhybridized p orbital perpendicular to the ring.'},
+  {t:'π Electron Cloud', x:'The six p orbitals overlap sideways into two continuous doughnut-shaped electron clouds, one above and one below the plane of the ring.'},
+  {t:'Substitution vs Addition', x:'Benzene resists addition (which would destroy ring stability) and instead undergoes substitution, which preserves the aromatic ring system.'},
+  {t:'Hückel\'s Rule', x:'A cyclic, planar, fully conjugated ring is aromatic when its π electron count equals 4n+2 (n = 0,1,2,3…), i.e. 2, 6, 10, 14…'},
+  {t:'Aromaticity Criteria', x:'(1) Cyclic with conjugated π bonds. (2) Continuous overlapping p orbitals (planar), with delocalization lowering energy. (3) Obeys Hückel\'s 4n+2 rule.'},
+  {t:'ortho / meta / para', x:'Naming convention for disubstituted benzenes: ortho = 1,2-positions, meta = 1,3-positions, para = 1,4-positions.'},
+  {t:'Friedel–Crafts Reactions', x:'Alkylation (C6H6 + RCl) and Acylation (C6H6 + RCOCl), both catalyzed by AlCl3, install alkyl or acyl groups on the ring.'},
+  {t:'Special Names', x:'Toluene = methylbenzene, Aniline = aminobenzene, Phenol = hydroxybenzene, plus benzoic acid (COOH) and benzenesulfonic acid (SO3H).'}
+];
+function buildMap(){
+  const wrap = document.createElement('div');
+  wrap.className = 'map-wrap';
+  const nodesWrap = document.createElement('div');
+  nodesWrap.className='map-nodes';
+  const display = document.createElement('div');
+  display.className='map-display';
+  display.innerHTML = `<p class="placeholder">Click any term on the left to display its explanation here.</p>`;
+  mapNodes.forEach(n=>{
+    const chip = document.createElement('div');
+    chip.className='map-node';
+    chip.textContent = n.t;
+    chip.onclick = ()=>{
+      nodesWrap.querySelectorAll('.map-node').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      display.innerHTML = `<h3>${n.t}</h3><p>${n.x}</p>`;
+    };
+    nodesWrap.appendChild(chip);
+  });
+  wrap.appendChild(nodesWrap);
+  wrap.appendChild(display);
+  return wrap;
+}
+
+/* ============================================================
+   4. FLASH CARDS
+   ============================================================ */
+const flashData = [
+  {q:"What is organic chemistry?", a:"The branch of chemistry dealing with carbon and its compounds."},
+  {q:"What are the two broad classes of organic compounds?", a:"Aliphatic compounds and Aromatic compounds."},
+  {q:"Define aliphatic compounds.", a:"Open-chain compounds, and cyclic compounds that resemble them (alkanes, alkenes, alkynes, and their cyclic analogs)."},
+  {q:"Define aromatic compounds.", a:"Benzene and compounds that resemble benzene in chemical behaviour — sharing a basic similarity in electronic configuration."},
+  {q:"What is the molecular formula of benzene?", a:"C6H6."},
+  {q:"Who proposed the ring structure of benzene, and when?", a:"August Kekule, in 1865 (the chain-forming idea came in 1858)."},
+  {q:"Define isomers.", a:"Chemical compounds with identical molecular formulae that differ in properties and in the arrangement of atoms."},
+  {q:"How many mono-substitution products does benzene give, and what does this prove?", a:"Only one (C6H5Y) — proving all six hydrogens are exactly equivalent."},
+  {q:"How many di-substitution isomers does benzene give?", a:"Three: ortho (1,2), meta (1,3), and para (1,4)."},
+  {q:"Why was structure V rejected as a benzene structure?", a:"It would give two isomeric mono-bromo derivatives, since not all hydrogens in V are equivalent — contradicting experiment."},
+  {q:"How did Kekule explain why the two possible 1,2-dibromobenzenes aren't isolated separately?", a:"He proposed the ring oscillates rapidly between two structures, so the isomers interconvert too fast to be separated."},
+  {q:"Does benzene favor addition or substitution reactions?", a:"Substitution — it strongly resists the addition reactions typical of alkenes."},
+  {q:"How does benzene react with Br2/CCl4 in the dark, compared to cyclohexene?", a:"Cyclohexene adds rapidly; benzene shows no reaction."},
+  {q:"Define heat of hydrogenation.", a:"The quantity of heat evolved when one mole of an unsaturated compound is hydrogenated."},
+  {q:"What are the expected vs. observed heats of hydrogenation for benzene?", a:"Expected (calculated, as 'cyclohexatriene') ≈ 85.8 kcal; observed ≈ 49.8 kcal."},
+  {q:"What is benzene's resonance energy, and what does it mean?", a:"36 kcal — benzene is 36 kcal more stable than the hypothetical cyclohexatriene would be."},
+  {q:"What is the C–C bond length in benzene, and how does it compare to single/double bonds?", a:"1.39 Å for all six bonds — intermediate between a single bond (~1.54 Å) and a double bond (~1.34 Å)."},
+  {q:"Define resonance.", a:"A set of structures that differ only in the arrangement of electrons; the real molecule is the hybrid of these structures."},
+  {q:"What hybridization do benzene's carbons have, and what is the bond angle?", a:"sp2 hybridization; 120° bond angles, giving a flat, planar hexagon."},
+  {q:"How is benzene's π system described geometrically?", a:"Two continuous doughnut-shaped electron clouds, one above and one below the ring plane, from overlapping unhybridized p orbitals."},
+  {q:"Why does benzene favor substitution over addition?", a:"Addition would destroy the resonance-stabilized aromatic ring (raising energy); substitution preserves the ring."},
+  {q:"List the three criteria for aromaticity.", a:"(1) Cyclic with conjugated π bonds. (2) Continuous, planar, overlapping p orbitals with energy-lowering delocalization. (3) 4n+2 π electrons (Hückel's Rule)."},
+  {q:"State Hückel's Rule.", a:"A cyclic, planar, conjugated system is aromatic if it has (4n+2) π electrons, where n is a whole number (0,1,2,3…)."},
+  {q:"Give the first four Hückel 'aromatic' π-electron counts.", a:"2, 6, 10, and 14 π electrons."},
+  {q:"How is benzene commonly drawn in shorthand?", a:"A hexagon with an inscribed circle — representing the resonance hybrid, with an implied H at each unlabeled corner."},
+  {q:"Name the five classic substitution reactions of benzene.", a:"Nitration, Sulfonation, Halogenation, Friedel-Crafts Alkylation, Friedel-Crafts Acylation."},
+  {q:"What reagent/catalyst combination performs nitration of benzene?", a:"HONO2 (HNO3) with H2SO4 catalyst, giving nitrobenzene + H2O."},
+  {q:"What catalyst is used for halogenation of benzene (e.g. with Cl2 or Br2)?", a:"Fe (iron)."},
+  {q:"What catalyst is required for both Friedel-Crafts alkylation and acylation?", a:"AlCl3."},
+  {q:"What are the special names for methylbenzene, aminobenzene, and hydroxybenzene?", a:"Toluene, Aniline, and Phenol, respectively."},
+  {q:"How are three isomers of a disubstituted benzene named?", a:"ortho (1,2-), meta (1,3-), and para (1,4-)."},
+  {q:"How are substituent positions indicated when three or more groups are on the ring?", a:"Using numbers (lowest possible locants), e.g. 1,2,4-tribromobenzene or 2,6-dinitrotoluene."}
+];
+let fcIndex = 0;
+function buildCards(){
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `
+    <div class="fc-toolbar">
+      <button id="fcPrev">‹ Prev</button>
+      <button id="fcFlip">Flip</button>
+      <button id="fcNext">Next ›</button>
+      <button id="fcShuffle">Shuffle</button>
+      <span class="fc-counter" id="fcCount"></span>
+    </div>
+    <div class="fc-stage">
+      <div class="fc-card" id="fcCard">
+        <div class="fc-inner">
+          <div class="fc-face fc-front"><div><span class="fc-tag">TERM</span><div id="fcQ"></div></div></div>
+          <div class="fc-face fc-back"><div><span class="fc-tag">ANSWER</span><div id="fcA"></div></div></div>
+        </div>
+      </div>
+    </div>`;
+  function render(){
+    wrap.querySelector('#fcQ').textContent = flashData[fcIndex].q;
+    wrap.querySelector('#fcA').textContent = flashData[fcIndex].a;
+    wrap.querySelector('#fcCount').textContent = `${fcIndex+1} / ${flashData.length}`;
+    wrap.querySelector('#fcCard').classList.remove('flipped');
+  }
+  setTimeout(()=>{
+    render();
+    wrap.querySelector('#fcCard').onclick = ()=> wrap.querySelector('#fcCard').classList.toggle('flipped');
+    wrap.querySelector('#fcFlip').onclick = ()=> wrap.querySelector('#fcCard').classList.toggle('flipped');
+    wrap.querySelector('#fcNext').onclick = ()=>{ fcIndex=(fcIndex+1)%flashData.length; render(); };
+    wrap.querySelector('#fcPrev').onclick = ()=>{ fcIndex=(fcIndex-1+flashData.length)%flashData.length; render(); };
+    wrap.querySelector('#fcShuffle').onclick = ()=>{ fcIndex = Math.floor(Math.random()*flashData.length); render(); };
+  },0);
+  return wrap;
+}
+
+/* ============================================================
+   5. QUIZ BANK
+   ============================================================ */
+const quizData = [
+  {q:"What class of compounds resembles benzene in chemical behaviour?", opts:["Aliphatic compounds","Aromatic compounds","Alicyclic compounds","Heterocyclic compounds"], correct:1},
+  {q:"What is the molecular formula of benzene?", opts:["C6H12","C6H6","C5H6","C6H5"], correct:1},
+  {q:"Who first proposed the ring structure of benzene, and in what year?", opts:["Dewar, 1867","Kekule, 1865","Hückel, 1931","Faraday, 1825"], correct:1},
+  {q:"In what year was benzene first known (per the historical record)?", opts:["1858","1825","1865","1931"], correct:1},
+  {q:"How many mono-bromo substitution products does benzene yield?", opts:["Two","Three","One","Four"], correct:2},
+  {q:"Benzene giving only one mono-substitution product proves that:", opts:["All hydrogens are equivalent","Benzene has a fixed double bond","Benzene is non-planar","Benzene has only 3 carbons"], correct:0},
+  {q:"How many isomeric di-substitution products does benzene yield?", opts:["Two","Four","Three","Six"], correct:2},
+  {q:"The three dibromobenzene isomers are called:", opts:["cis, trans, gem","ortho, meta, para","alpha, beta, gamma","syn, anti, meso"], correct:1},
+  {q:"An early proposed structure was rejected because it predicted two isomeric mono-bromo derivatives. This shows that structure had:", opts:["Non-equivalent hydrogens","Too many carbons","No ring","No hydrogens"], correct:0},
+  {q:"Kekule explained why the two possible 1,2-dibromobenzenes aren't separately isolated by proposing:", opts:["Resonance theory","Rapid oscillation between two ring forms","A five-membered ring","Free rotation of the ring"], correct:1},
+  {q:"Compared with cyclohexene, benzene reacting with Br2/CCl4 in the dark:", opts:["Reacts explosively","Shows no reaction","Reacts slower but completely","Forms a precipitate"], correct:1},
+  {q:"Benzene's characteristic reaction type is:", opts:["Addition","Elimination","Substitution","Rearrangement"], correct:2},
+  {q:"Heat of hydrogenation is defined as:", opts:["Heat absorbed during combustion","Heat evolved hydrogenating one mole of unsaturated compound","Heat needed to break a C–C bond","Heat released during nitration"], correct:1},
+  {q:"The observed heat of hydrogenation of benzene is about:", opts:["85.8 kcal","55.4 kcal","49.8 kcal","28.6 kcal"], correct:2},
+  {q:"The calculated heat of hydrogenation for hypothetical 'cyclohexatriene' is about:", opts:["28.6 kcal","55.4 kcal","85.8 kcal","100 kcal"], correct:2},
+  {q:"Benzene's resonance energy is:", opts:["0 kcal","36 kcal","49.8 kcal","85.8 kcal"], correct:1},
+  {q:"The heat of hydrogenation of cyclohexene is:", opts:["55.4 kcal","28.6 kcal","49.8 kcal","36 kcal"], correct:1},
+  {q:"All C–C bond lengths in benzene are:", opts:["Equal, ~1.39 Å","Alternating 1.34 and 1.48 Å","Equal, ~1.54 Å","Equal, ~1.20 Å"], correct:0},
+  {q:"A typical C=C double bond length is about:", opts:["1.54 Å","1.34 Å","1.39 Å","1.48 Å"], correct:1},
+  {q:"Resonance is best described as:", opts:["Rapid physical vibration of atoms","A set of structures differing only in electron arrangement, whose hybrid is the real molecule","A single fixed Lewis structure","An isomerization reaction"], correct:1},
+  {q:"Each carbon in benzene is hybridized as:", opts:["sp","sp2","sp3","sp3d"], correct:1},
+  {q:"The bond angle around each carbon in the benzene ring is:", opts:["109.5°","90°","120°","180°"], correct:2},
+  {q:"The unhybridized p orbitals on benzene's carbons form:", opts:["A single localized double bond","Two continuous doughnut-shaped π electron clouds above and below the ring","A triangular electron cloud","No overlap at all"], correct:1},
+  {q:"Benzene favors substitution over addition mainly because addition would:", opts:["Add too many hydrogens","Destroy the resonance-stabilized aromatic ring","Require no catalyst","Produce only one product"], correct:1},
+  {q:"The hexagon-with-inscribed-circle symbol for benzene represents:", opts:["A single Kekule structure","The hybrid of the two Kekule resonance structures","A cyclohexane ring","An aliphatic compound"], correct:1},
+  {q:"According to Hückel's Rule, an aromatic cyclic planar conjugated system has a π-electron count equal to:", opts:["4n","4n+2","2n+4","n+2"], correct:1},
+  {q:"Which π-electron count is aromatic by Hückel's Rule?", opts:["4","6","8","12"], correct:1},
+  {q:"A cyclic, planar, conjugated system with 4 π electrons (n = 1/2, not a whole number) is classified as:", opts:["Aromatic","Anti-aromatic","Aliphatic","Non-cyclic"], correct:1},
+  {q:"Besides being cyclic with 4n+2 π electrons, aromaticity also requires the system to be:", opts:["Ionic","Planar, with continuous overlapping p orbitals","Colored","Insoluble in water"], correct:1},
+  {q:"Methylbenzene is commonly known as:", opts:["Aniline","Phenol","Toluene","Benzoic acid"], correct:2},
+  {q:"Aminobenzene is commonly known as:", opts:["Toluene","Aniline","Phenol","Benzenesulfonic acid"], correct:1},
+  {q:"Hydroxybenzene is commonly known as:", opts:["Phenol","Aniline","Toluene","Benzoic acid"], correct:0},
+  {q:"Nitration of benzene uses which reagent/catalyst combination?", opts:["Cl2 with Fe","HNO3 with H2SO4","RCl with AlCl3","SO3 alone"], correct:1},
+  {q:"Halogenation of benzene (e.g. with Cl2) requires which catalyst?", opts:["AlCl3","H2SO4","Fe","Ni"], correct:2},
+  {q:"Friedel-Crafts alkylation and acylation both require which catalyst?", opts:["Fe","H2SO4","AlCl3","SO3"], correct:2},
+  {q:"Sulfonation of benzene produces:", opts:["Nitrobenzene","Benzenesulfonic acid","Chlorobenzene","An alkylbenzene"], correct:1},
+  {q:"When two different substituents are attached and neither gives a special name, the compound is named by:", opts:["Numbers only","Naming both groups successively + '-benzene'","Using only 'ortho'","Using Greek letters"], correct:1},
+  {q:"When three or more groups are attached to the ring, their relative positions are shown using:", opts:["Ortho/meta/para only","Numbers","Roman numerals","Colors"], correct:1}
+];
+let quizScore = 0, quizAnswered = 0;
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function buildQuiz(){
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `
+    <div class="quiz-header">
+      <div class="quiz-score" id="quizScoreText">Score: 0 / 0</div>
+      <button id="quizRestart">Restart / Reshuffle</button>
+    </div>
+    <div id="quizList"></div>`;
+  function render(){
+    quizScore = 0; quizAnswered = 0;
+    wrap.querySelector('#quizScoreText').textContent = `Score: 0 / ${quizData.length}`;
+    const list = wrap.querySelector('#quizList');
+    list.innerHTML = '';
+    quizData.forEach((q,idx)=>{
+      const optIdx = q.opts.map((o,i)=>({text:o, isCorrect:i===q.correct}));
+      const shuffled = shuffle(optIdx);
+      const card = document.createElement('div');
+      card.className='qcard';
+      card.innerHTML = `<div class="qnum">Question ${idx+1} / ${quizData.length}</div>
+        <div class="qtext">${q.q}</div>
+        <div class="qopts"></div>`;
+      const optsWrap = card.querySelector('.qopts');
+      shuffled.forEach(o=>{
+        const btn = document.createElement('button');
+        btn.className='qopt';
+        btn.textContent = o.text;
+        btn.onclick = ()=>{
+          optsWrap.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+          if(o.isCorrect){ btn.classList.add('correct'); quizScore++; }
+          else{
+            btn.classList.add('wrong');
+            optsWrap.querySelectorAll('.qopt').forEach((b,i)=>{ if(shuffled[i].isCorrect) b.classList.add('correct'); });
+          }
+          quizAnswered++;
+          wrap.querySelector('#quizScoreText').textContent = `Score: ${quizScore} / ${quizAnswered} answered (of ${quizData.length})`;
+        };
+        optsWrap.appendChild(btn);
+      });
+      list.appendChild(card);
+    });
+  }
+  setTimeout(()=>{
+    render();
+    wrap.querySelector('#quizRestart').onclick = render;
+  },0);
+  return wrap;
+}
+
+/* ============================================================
+   ASSEMBLE PAGE
+   ============================================================ */
+const paneDefs = [
+  {id:'overview', num:'01', title:'Overview', desc:'Core laws and topics — not a lecture, just what you need to know.', build:buildOverview},
+  {id:'diagrams', num:'02', title:'Interactive Diagrams', desc:'Every diagram, chart, and structure from the material — click and explore.', build:buildDiagrams},
+  {id:'map', num:'03', title:'Mini Map', desc:'Click a term to display its explanation in the panel.', build:buildMap},
+  {id:'cards', num:'04', title:'Flash Cards', desc:'Flip through the full set of terms and definitions.', build:buildCards},
+  {id:'quiz', num:'05', title:'Quiz Bank', desc:'39 multiple-choice questions — answer order is randomized each time.', build:buildQuiz}
+];
+paneDefs.forEach((p,i)=>{
+  const sec = document.createElement('section');
+  sec.className = 'pane' + (i===0 ? ' active' : '');
+  sec.id = p.id;
+  const titleRow = document.createElement('div');
+  titleRow.className='pane-title';
+  titleRow.innerHTML = `<span class="num">${p.num}</span><h2>${p.title}</h2>`;
+  const desc = document.createElement('p');
+  desc.className='pane-desc';
+  desc.textContent = p.desc;
+  sec.appendChild(titleRow);
+  sec.appendChild(desc);
+  sec.appendChild(p.build());
+  main.appendChild(sec);
+});
+</script>
+</body>
+</html>
