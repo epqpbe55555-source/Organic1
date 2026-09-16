@@ -635,46 +635,177 @@ function buildMap(){
 }
 
 /* ============================================================
-   4. FLASH CARDS
+   4. FLASH CARDS  (3 difficulty levels)
    ============================================================ */
-const flashData = [
+const flashEasy = [
   {q:"What is organic chemistry?", a:"The branch of chemistry dealing with carbon and its compounds."},
   {q:"What are the two broad classes of organic compounds?", a:"Aliphatic compounds and Aromatic compounds."},
-  {q:"Define aliphatic compounds.", a:"Open-chain compounds, and cyclic compounds that resemble them (alkanes, alkenes, alkynes, and their cyclic analogs)."},
-  {q:"Define aromatic compounds.", a:"Benzene and compounds that resemble benzene in chemical behaviour — sharing a basic similarity in electronic configuration."},
-  {q:"What is the molecular formula of benzene?", a:"C6H6."},
-  {q:"Who proposed the ring structure of benzene, and when?", a:"August Kekule, in 1865 (the chain-forming idea came in 1858)."},
-  {q:"Define isomers.", a:"Chemical compounds with identical molecular formulae that differ in properties and in the arrangement of atoms."},
-  {q:"How many mono-substitution products does benzene give, and what does this prove?", a:"Only one (C6H5Y) — proving all six hydrogens are exactly equivalent."},
-  {q:"How many di-substitution isomers does benzene give?", a:"Three: ortho (1,2), meta (1,3), and para (1,4)."},
-  {q:"Why was structure V rejected as a benzene structure?", a:"It would give two isomeric mono-bromo derivatives, since not all hydrogens in V are equivalent — contradicting experiment."},
-  {q:"How did Kekule explain why the two possible 1,2-dibromobenzenes aren't isolated separately?", a:"He proposed the ring oscillates rapidly between two structures, so the isomers interconvert too fast to be separated."},
-  {q:"Does benzene favor addition or substitution reactions?", a:"Substitution — it strongly resists the addition reactions typical of alkenes."},
-  {q:"How does benzene react with Br2/CCl4 in the dark, compared to cyclohexene?", a:"Cyclohexene adds rapidly; benzene shows no reaction."},
+  {q:"Give three examples of aliphatic hydrocarbon families.", a:"Alkanes, alkenes, and alkynes (and their cyclic analogs)."},
+  {q:"What must aromatic compounds resemble in chemical behavior?", a:"Benzene."},
+  {q:"What is benzene's molecular formula?", a:"C6H6."},
+  {q:"Since what year has benzene been known?", a:"1825."},
+  {q:"Around what year was a satisfactory structure for benzene finally advanced?", a:"About 1931."},
+  {q:"Who proposed that carbon atoms can join to form chains, and in what year?", a:"August Kekule, in 1858."},
+  {q:"In what year did Kekule propose that carbon chains can close into a ring for benzene?", a:"1865."},
+  {q:"Define isomers.", a:"Chemical compounds with identical chemical formulae that differ in properties and in the arrangement of atoms."},
+  {q:"How many carbon atoms are in a benzene molecule?", a:"Six."},
+  {q:"How many hydrogen atoms are in a benzene molecule?", a:"Six."},
+  {q:"What is the molecular formula of bromobenzene?", a:"C6H5Br."},
+  {q:"What is the molecular formula of chlorobenzene?", a:"C6H5Cl."},
+  {q:"What is the molecular formula of nitrobenzene?", a:"C6H5NO2."},
+  {q:"How many mono-substitution products (C6H5Y) does benzene give?", a:"Only one."},
+  {q:"How many isomeric di-substitution products does benzene give?", a:"Three."},
+  {q:"What are the three di-substitution isomer names called?", a:"Ortho (1,2-), meta (1,3-), and para (1,4-)."},
+  {q:"Does benzene favor addition reactions or substitution reactions?", a:"Substitution reactions."},
+  {q:"Does cyclohexene react rapidly or slowly with Br2/CCl4 in the dark?", a:"Rapidly (rapid addition)."},
+  {q:"Does benzene react with Br2/CCl4 in the dark?", a:"No reaction."},
+  {q:"What catalyst is used for halogenation of benzene?", a:"Fe (iron)."},
+  {q:"What catalyst is required for Friedel-Crafts alkylation and acylation?", a:"AlCl3."},
+  {q:"What acid catalyzes the nitration of benzene?", a:"H2SO4."},
+  {q:"What compound is formed when benzene reacts with HOSO3H (with SO3)?", a:"Benzenesulfonic acid (C6H5SO3H) + H2O."},
+  {q:"What is the special name for methylbenzene?", a:"Toluene."},
+  {q:"What is the special name for aminobenzene?", a:"Aniline."},
+  {q:"What is the special name for hydroxybenzene?", a:"Phenol."},
   {q:"Define heat of hydrogenation.", a:"The quantity of heat evolved when one mole of an unsaturated compound is hydrogenated."},
-  {q:"What are the expected vs. observed heats of hydrogenation for benzene?", a:"Expected (calculated, as 'cyclohexatriene') ≈ 85.8 kcal; observed ≈ 49.8 kcal."},
-  {q:"What is benzene's resonance energy, and what does it mean?", a:"36 kcal — benzene is 36 kcal more stable than the hypothetical cyclohexatriene would be."},
-  {q:"What is the C–C bond length in benzene, and how does it compare to single/double bonds?", a:"1.39 Å for all six bonds — intermediate between a single bond (~1.54 Å) and a double bond (~1.34 Å)."},
-  {q:"Define resonance.", a:"A set of structures that differ only in the arrangement of electrons; the real molecule is the hybrid of these structures."},
-  {q:"What hybridization do benzene's carbons have, and what is the bond angle?", a:"sp2 hybridization; 120° bond angles, giving a flat, planar hexagon."},
-  {q:"How is benzene's π system described geometrically?", a:"Two continuous doughnut-shaped electron clouds, one above and one below the ring plane, from overlapping unhybridized p orbitals."},
-  {q:"Why does benzene favor substitution over addition?", a:"Addition would destroy the resonance-stabilized aromatic ring (raising energy); substitution preserves the ring."},
-  {q:"List the three criteria for aromaticity.", a:"(1) Cyclic with conjugated π bonds. (2) Continuous, planar, overlapping p orbitals with energy-lowering delocalization. (3) 4n+2 π electrons (Hückel's Rule)."},
-  {q:"State Hückel's Rule.", a:"A cyclic, planar, conjugated system is aromatic if it has (4n+2) π electrons, where n is a whole number (0,1,2,3…)."},
-  {q:"Give the first four Hückel 'aromatic' π-electron counts.", a:"2, 6, 10, and 14 π electrons."},
-  {q:"How is benzene commonly drawn in shorthand?", a:"A hexagon with an inscribed circle — representing the resonance hybrid, with an implied H at each unlabeled corner."},
-  {q:"Name the five classic substitution reactions of benzene.", a:"Nitration, Sulfonation, Halogenation, Friedel-Crafts Alkylation, Friedel-Crafts Acylation."},
-  {q:"What reagent/catalyst combination performs nitration of benzene?", a:"HONO2 (HNO3) with H2SO4 catalyst, giving nitrobenzene + H2O."},
-  {q:"What catalyst is used for halogenation of benzene (e.g. with Cl2 or Br2)?", a:"Fe (iron)."},
-  {q:"What catalyst is required for both Friedel-Crafts alkylation and acylation?", a:"AlCl3."},
-  {q:"What are the special names for methylbenzene, aminobenzene, and hydroxybenzene?", a:"Toluene, Aniline, and Phenol, respectively."},
-  {q:"How are three isomers of a disubstituted benzene named?", a:"ortho (1,2-), meta (1,3-), and para (1,4-)."},
-  {q:"How are substituent positions indicated when three or more groups are on the ring?", a:"Using numbers (lowest possible locants), e.g. 1,2,4-tribromobenzene or 2,6-dinitrotoluene."}
+  {q:"What is the heat of hydrogenation of cyclohexene?", a:"28.6 kcal."},
+  {q:"What is the observed heat of hydrogenation of cyclohexadiene?", a:"55.4 kcal."},
+  {q:"What is the observed heat of hydrogenation of benzene?", a:"49.8 kcal."},
+  {q:"What is benzene's resonance (stabilization) energy?", a:"36 kcal."},
+  {q:"What is the length of every carbon-carbon bond in benzene?", a:"1.39 Å."},
+  {q:"What is a typical carbon-carbon double bond length?", a:"About 1.34 Å."},
+  {q:"What hybridization do the carbon atoms in benzene use for their sigma bonds?", a:"sp2 hybridization."},
+  {q:"What is the bond angle around each carbon atom in the benzene ring?", a:"120°."},
+  {q:"Is benzene a planar (flat) molecule or a non-planar molecule?", a:"A planar (flat) molecule."},
+  {q:"What kind of orbital holds the six 'extra' electrons in benzene, beyond the sp2 orbitals?", a:"An unhybridized p orbital on each carbon."},
+  {q:"How is the benzene ring commonly represented in shorthand structural drawings?", a:"As a regular hexagon containing a circle."},
+  {q:"Define resonance.", a:"Structures that differ only in the arrangement of electrons."},
+  {q:"State Hückel's Rule in one sentence.", a:"A cyclic, planar, conjugated system is aromatic if it contains (4n+2) π electrons, where n is a whole number."},
+  {q:"Give the first three π-electron counts that satisfy Hückel's Rule (are aromatic).", a:"2, 6, and 10."},
+  {q:"Name the five classic substitution reactions of benzene.", a:"Nitration, Sulfonation, Halogenation, Friedel-Crafts alkylation, and Friedel-Crafts acylation."},
+  {q:"How are simple benzene derivatives such as chlorobenzene or bromobenzene named?", a:"By prefixing the name of the substituent group to the word 'benzene'."},
+  {q:"What do the prefixes ortho, meta, and para describe?", a:"The relative positions of two substituents on a disubstituted benzene ring (1,2-, 1,3-, and 1,4-, respectively)."},
+  {q:"What is the special name for benzene with a COOH group attached?", a:"Benzoic acid."},
+  {q:"What is the special name for benzene with an SO3H group attached?", a:"Benzenesulfonic acid."},
+  {q:"How are the positions of substituents indicated when three or more groups are attached to a benzene ring?", a:"By using numbers (locants)."},
+  {q:"What does 'open-chain' mean when describing aliphatic compounds?", a:"The carbon atoms form a chain rather than a closed ring (though some cyclic aliphatic analogs also exist)."},
+  {q:"Which chemist described the benzene molecule as 'a dynamic thing'?", a:"August Kekule."},
+  {q:"What did Kekule say about the form of the benzene ring in his famous quote?", a:"That '... the form whirled mockingly before my eyes ...'."},
+  {q:"What product results from the halogenation of benzene with Cl2?", a:"Chlorobenzene + HCl."},
+  {q:"What product results from the halogenation of benzene with Br2?", a:"Bromobenzene + HBr."},
+  {q:"What type of product does Friedel-Crafts acylation give?", a:"A ketone (C6H5COR)."},
+  {q:"What type of product does Friedel-Crafts alkylation give?", a:"An alkylbenzene (C6H5R)."},
+  {q:"What happens when cyclohexene reacts with cold, dilute, aqueous KMnO4?", a:"Rapid oxidation."},
+  {q:"What happens when benzene reacts with cold, dilute, aqueous KMnO4?", a:"No reaction."},
+  {q:"How many π electrons circulate in the delocalized system of benzene?", a:"Six."},
+  {q:"What shape describes the two continuous electron clouds formed above and below the benzene ring?", a:"Doughnut-shaped (torus-shaped) electron clouds."}
 ];
+const flashMedium = [
+  {q:"Why was structure V rejected as a possible structure for benzene?", a:"Because it would give two isomeric mono-bromo derivatives (1-bromo and 2-bromo), since not all hydrogens in V are equivalent — but experimentally only one mono-bromo product is ever found."},
+  {q:"Why were structures II and III also rejected as candidates for benzene?", a:"By similar isomer-number reasoning: they fail to give exactly one mono-substitution product with all hydrogens equivalent."},
+  {q:"After the mono-substitution isomer test, which two of the six candidate structures remained possible?", a:"Structures I (Kekule) and IV."},
+  {q:"Why was structure IV eliminated after the di-substitution isomer test?", a:"Because it does not predict exactly three isomeric di-substitution products, as benzene actually gives."},
+  {q:"What problem did a closer look at structure I reveal about 1,2-dibromobenzene?", a:"It predicted two distinguishable 1,2-dibromo isomers (VI and VII) differing in the position of bromine relative to the double bonds — yet only one 1,2-dibromobenzene is ever isolated."},
+  {q:"How did Kekule try to resolve the VI/VII isomer problem?", a:"He proposed the ring rapidly oscillates between two structures (VIII and IX), so VI and VII would be in rapid equilibrium and could not be separated."},
+  {q:"What later chemical concept was Kekule's 'oscillation' idea essentially equated to?", a:"Tautomerism."},
+  {q:"Compare the hydrogenation conditions needed for cyclohexene versus benzene with H2/Ni.", a:"Cyclohexene hydrogenates rapidly at 25°C and 20 lb/in²; benzene hydrogenates only slowly, and requires 100–200°C and 1500 lb/in²."},
+  {q:"About how many times cyclohexene's heat of hydrogenation is cyclohexadiene's observed value?", a:"About twice (55.4 kcal vs 28.6 kcal)."},
+  {q:"How is the 'expected' (calculated) heat of hydrogenation for hypothetical cyclohexatriene obtained?", a:"By assuming additivity — roughly three times cyclohexene's value, about 85.8 kcal."},
+  {q:"What is the difference between benzene's calculated (85.8 kcal) and observed (49.8 kcal) heat of hydrogenation, and what is this difference called?", a:"36 kcal — called the resonance energy."},
+  {q:"If benzene evolves 36 kcal less heat than predicted on hydrogenation, what does this say about its energy content?", a:"Benzene contains 36 kcal less energy than predicted — i.e., it starts out more stable (lower in energy)."},
+  {q:"In what sense is benzene 'more stable' than the hypothetical cyclohexatriene?", a:"It is more stable by 36 kcal — the resonance energy — meaning it sits lower on the potential energy scale than a fixed-double-bond structure would."},
+  {q:"If Kekule's structure had three true single and three true double bonds, what bond lengths would be expected?", a:"Three short bonds (~1.34 Å, like a double bond) and three long bonds (~1.48 Å, like a single bond as in 1,3-butadiene)."},
+  {q:"What did X-ray diffraction actually reveal about benzene's bond lengths, and what does this support?", a:"All six C-C bonds are equal at 1.39 Å, intermediate between single and double bonds — supporting a resonance-hybrid structure rather than fixed alternating bonds."},
+  {q:"Which two Kekule structures satisfy the conditions required for resonance?", a:"Structures I and II (the two Kekule forms differing only in electron/double-bond placement)."},
+  {q:"How does recognizing that all C-C bonds are equivalent resolve the isomer-count issue for disubstituted benzenes?", a:"It immediately explains why there are exactly three di-substitution isomers (ortho, meta, para), in agreement with experiment, without needing separate VI/VII-type isomers."},
+  {q:"Why is benzene's 'unusual' stability described as 'not unusual at all' once resonance is understood?", a:"Because it is exactly what one would expect of a hybrid of equivalent resonance structures — the stabilization is a natural consequence of resonance, not an anomaly."},
+  {q:"Energetically, why is hydrogenation of cyclohexene favorable while the first stage of benzene's hydrogenation is not?", a:"Cyclohexene's hydrogenation releases 28.6 kcal (product is more stable); benzene's first hydrogenation step requires 5.6 kcal because it converts the resonance-stabilized ring into the less stable cyclohexadiene."},
+  {q:"How much energy does the first stage of benzene's hydrogenation (to cyclohexadiene) require?", a:"5.6 kcal."},
+  {q:"In energetic terms, why does benzene favor substitution over addition?", a:"Addition would destroy the resonance-stabilized aromatic ring, converting benzene into a less stable product, whereas substitution preserves the aromatic ring system."},
+  {q:"Describe the geometric arrangement of the three sp2 orbitals on each benzene carbon.", a:"They lie in the same plane (that of the carbon nucleus) and point toward the corners of an equilateral triangle."},
+  {q:"Before pi bonding occurs, what is the state of the electron in each carbon's unhybridized p orbital?", a:"Each p orbital is occupied by a single electron, with lobes lying above and below the plane of the ring."},
+  {q:"How does p-orbital overlap in benzene differ from that in ethylene?", a:"In ethylene, overlap is limited to one pair of p orbitals; in benzene, the p orbital of each carbon overlaps equally well with the p orbitals of both neighboring carbons, forming a continuous ring."},
+  {q:"What is meant by 'delocalization' of the π electrons in benzene, and why does it increase stability?", a:"The π electrons are spread over the whole ring (not confined to one bond) and participate in several bonds at once, which lowers the molecule's overall energy and makes it more stable."},
+  {q:"Why are benzene's π electrons more available to electrophilic reagents than its σ electrons, despite delocalization?", a:"Even though delocalized, π electrons are more loosely held than σ electrons, so they are readily offered to electron-seeking (electrophilic) reagents."},
+  {q:"Why do benzene's electrophilic reactions lead to substitution rather than addition?", a:"Because of the resonance stabilization of the ring, reactions proceed in the way that preserves the aromatic ring system — i.e., substitution."},
+  {q:"What does the hexagon-with-inscribed-circle symbol represent chemically?", a:"A hybrid of the two Kekule resonance structures — not a literal third structure with its own double bonds."},
+  {q:"State the three criteria required for a compound to be classified as aromatic.", a:"(1) Cyclic structure with conjugated π bonds. (2) Continuous overlap of unhybridized p orbitals (usually via a planar arrangement) with delocalization that lowers electronic energy. (3) The π-electron count equals 4n+2 (Hückel's Rule)."},
+  {q:"Beyond ring shape, what condition must the delocalization of π electrons satisfy for a compound to be aromatic?", a:"The delocalization must result in a lowering of the electronic energy."},
+  {q:"Using Hückel's Rule, explain why a compound with 6 π electrons is aromatic.", a:"4n+2 = 6 gives n = 1, a whole number, so the compound satisfies Hückel's Rule and is aromatic (provided it is also cyclic with continuous p-orbital overlap)."},
+  {q:"Using Hückel's Rule, explain why a compound with 4 π electrons is classified as anti-aromatic.", a:"4n+2 = 4 gives n = 1/2, not a whole number, so Hückel's Rule is not satisfied; such cyclic, conjugated, planar systems are instead classified as anti-aromatic."},
+  {q:"Why is a cyclic compound with 2 π electrons but no resonance/delocalization not aromatic?", a:"Even though 4n+2 = 2 gives an integer n = 0, aromaticity also requires actual resonance/delocalization of the π electrons, which is absent here."},
+  {q:"Why is a non-cyclic compound with 6 π electrons and delocalization still not aromatic?", a:"Because aromaticity requires a cyclic structure; a non-cyclic (open-chain) system cannot be aromatic regardless of its π-electron count."},
+  {q:"Explain the naming rule when two different substituents are on the ring and neither gives the molecule a special name.", a:"Both substituent names are stated successively and the word ends in '-benzene' (e.g., chloronitrobenzene, bromoiodobenzene)."},
+  {q:"Explain the naming rule when one of the two substituents is the type that gives the molecule a special name.", a:"The compound is named as a derivative of that special compound (e.g., nitrotoluene, bromophenol)."},
+  {q:"Why are numbers needed instead of ortho/meta/para once three or more groups are attached to the ring?", a:"Ortho/meta/para can only describe the relative position of two groups; with three or more substituents, numbered locants are needed to specify all their positions unambiguously."},
+  {q:"Compare cyclohexene and benzene's reactivity toward Br2/CCl4 in the dark, and state its significance.", a:"Cyclohexene undergoes rapid addition; benzene shows no reaction — this is direct evidence that benzene resists the addition reactions typical of alkenes."},
+  {q:"Why does benzene giving only one mono-substitution product severely limit its possible structure?", a:"It means every hydrogen atom in benzene must be exactly equivalent to every other hydrogen, ruling out any structure (like V) with non-equivalent hydrogens."},
+  {q:"Why does the fact of exactly three di-substitution isomers further limit the possible structures, beyond the mono-substitution evidence?", a:"A structure could satisfy the 'one mono-substitution product' test yet still fail to predict exactly three di-substitution isomers (as structure IV does), so this is an independent, additional constraint."},
+  {q:"What historical problem, other than benzene's molecular complexity, delayed acceptance of a correct structure?", a:"The limitations of the structural theory as it had so far developed — the theory available at the time could not yet accommodate the true electronic nature of benzene."},
+  {q:"Roughly how long after Kekule's 1865 proposal did his structure become 'generally used' by organic chemists?", a:"About ten to fifteen years, following the advancement of a satisfactory structure around 1931 (i.e. it took decades of theoretical development)."},
+  {q:"Contrast how aliphatic and aromatic compounds are defined in the text.", a:"Aliphatic compounds are defined by chain structure (open-chain and resembling cyclic compounds); aromatic compounds are defined by chemical behaviour resembling benzene, based on electronic configuration."},
+  {q:"Why does Friedel-Crafts acylation give a ketone rather than a simple alkylbenzene?", a:"Because the reagent is an acyl chloride (RCOCl) rather than an alkyl halide (RCl); the acyl group carbon retains its C=O, giving C6H5COR (a ketone) instead of C6H5R."},
+  {q:"What is the chemical role of Fe as a catalyst in the halogenation of benzene?", a:"It enables the otherwise sluggish reaction between benzene and Cl2 or Br2 to proceed as substitution, forming HCl or HBr as by-product."},
+  {q:"Why is AlCl3 necessary for both Friedel-Crafts alkylation and acylation?", a:"It serves as the required catalyst that activates RCl or RCOCl toward electrophilic substitution onto the benzene ring in both reactions."},
+  {q:"Compare sulfonation's reagent/product to nitration's reagent/product.", a:"Sulfonation uses HOSO3H with SO3 to give benzenesulfonic acid + H2O; nitration uses HONO2 with H2SO4 catalyst to give nitrobenzene + H2O."},
+  {q:"What is retained after each successive electrophilic substitution on benzene, and what does this retention indicate?", a:"The characteristic properties (and thus the underlying ring structure) of benzene are retained — indicating that the aromatic ring system survives each substitution step."},
+  {q:"Why does the resonance/hybrid description resolve both the isomer-number puzzle and the bond-length puzzle at once?", a:"Because equivalent, delocalized C-C bonds automatically give equivalent hydrogens (explaining isomer counts) and equal, intermediate bond lengths (explaining X-ray data) — one concept accounts for both sets of evidence."},
+  {q:"Why does the text describe benzene as resisting reactions 'in which the ring system would be destroyed' but readily undergoing reactions 'in which the ring system is preserved'?", a:"Because addition reactions break the aromatic (resonance-stabilized) ring, which is energetically unfavorable, while substitution reactions keep the ring intact, which is energetically favorable."}
+];
+const flashHard = [
+  {q:"Trace the full logical chain by which the isomer-number argument narrows six candidate C6H6 structures (I–V, plus IV) down to Kekule's structure as the accepted one.", a:"Mono-substitution evidence (only 1 product) eliminates any structure with non-equivalent hydrogens (V, and similarly II and III), leaving I and IV. Di-substitution evidence (exactly 3 isomers) then eliminates IV, since it fails to predict three isomers, leaving structure I (Kekule's ring) as the only structure consistent with both isomer-number facts."},
+  {q:"Using cyclohexene (28.6 kcal) and cyclohexadiene (55.4 kcal) heats of hydrogenation, derive the naively expected value for hypothetical cyclohexatriene and state benzene's resonance energy relative to it.", a:"Assuming additivity of about 28.6 kcal per double bond, cyclohexatriene (3 double bonds) would be expected to release about 85.8 kcal. Benzene's observed value is only 49.8 kcal, a shortfall of 36 kcal — this 36 kcal is the resonance (stabilization) energy."},
+  {q:"Cyclohexadiene's observed hydrogenation heat (55.4 kcal) is close to, but slightly less than, the simple doubling of cyclohexene's value (57.2 kcal calculated). What does this near-additivity (rather than exact additivity) suggest?", a:"It suggests that ordinary conjugation in a non-aromatic diene produces only a small stabilization (about 1.8 kcal), in sharp contrast to benzene's much larger 36 kcal resonance energy — highlighting that full aromatic delocalization is a qualitatively stronger stabilizing effect than simple bond conjugation."},
+  {q:"Explain why Kekule's dynamic 'oscillation' hypothesis (structures VIII/IX and VI/VII) was later reinterpreted, and how the modern resonance view differs from his tautomeric interpretation.", a:"Kekule imagined the molecule physically flipping between two real, interconverting structures (a form of tautomerism), so that VI and VII would exist as separate species in rapid equilibrium. Modern resonance theory instead treats I and II (and VI/VII) as two contributing structures to a single, static hybrid molecule that never actually 'is' either pure form — there is only one real 1,2-dibromobenzene, not two interconverting ones."},
+  {q:"Explain step by step how six individual p orbitals, each holding one electron, produce two continuous ring-shaped electron clouds rather than three isolated, localized π bonds — and why full symmetric overlap requires the ring to be planar.", a:"Each carbon's unhybridized p orbital has lobes above and below the ring plane. Because all six p orbitals are parallel and adjacent, each one overlaps equally with the p orbitals of both its neighbors (not just one), so the six electrons spread continuously around the ring rather than pairing into three separate localized bonds. This equal, continuous overlap is only geometrically possible if all the p orbitals are aligned in parallel, which requires the ring (and hence the whole molecule) to be flat/planar."},
+  {q:"The first stage of benzene's hydrogenation requires 5.6 kcal (unfavorable relative to the ring), while hydrogenating an ordinary alkene releases energy. Explain this discrepancy and connect it to benzene's preference for substitution.", a:"Hydrogenating benzene's first double bond destroys the resonance-stabilized aromatic system, converting it into the less stable cyclohexadiene — this costs energy (5.6 kcal) rather than releasing it, unlike hydrogenating a normal, non-aromatic alkene where the product is simply more saturated and more stable. Because addition is energetically uphill at this step, benzene instead reacts by substitution, which regenerates an intact aromatic ring and is therefore energetically preferred."},
+  {q:"A hypothetical cyclic, planar, fully conjugated compound has 8 π electrons. Apply Hückel's Rule to classify it, showing your work.", a:"Set 4n+2 = 8, so n = 1.5 — not a whole number, so Hückel's Rule is not satisfied; the compound is not aromatic (it would be classified as anti-aromatic if it is otherwise cyclic, planar, and fully conjugated with continuous p-orbital overlap)."},
+  {q:"A cyclic, planar, conjugated compound has 10 π electrons. Solve for n in Hückel's Rule and state the conclusion.", a:"4n+2 = 10, so n = 2, a whole number — Hückel's Rule is satisfied, so the compound is aromatic (matching the '2, 6, 10, 14…' aromatic series)."},
+  {q:"Explain precisely which hydrogens are non-equivalent in structure V and which two isomers it would incorrectly predict upon mono-bromination.", a:"In structure V, the two terminal CH2 groups are not equivalent to each other (or to the other hydrogens) because of the compound's unsymmetrical, non-cyclic diene/alkyne-type connectivity. Replacing a hydrogen on one end versus the other would give two distinguishable mono-bromo products (referred to as the '1-bromo' and '2-bromo' compounds), contradicting the experimental fact that only one mono-bromobenzene is ever isolated."},
+  {q:"Using the bond-length data (1.34 Å for a double bond, 1.48 Å for a single bond as in 1,3-butadiene, 1.39 Å observed for benzene), explain why an intermediate observed value is direct physical proof against a fixed alternating-bond (localized Kekule) structure.", a:"If benzene truly had three fixed double bonds and three fixed single bonds, X-ray diffraction should show two distinct bond lengths (short ~1.34 Å and long ~1.48 Å). Instead, all six bonds measure the same intermediate length (1.39 Å), which is inconsistent with any fixed alternating pattern and can only be explained if the bonding is delocalized/averaged across all six carbons — i.e., a resonance hybrid."},
+  {q:"If cyclohexene's 28.6 kcal represents the 'normal' energy released per non-conjugated double bond, calculate how much lower benzene's observed hydrogenation heat (49.8 kcal) is per double bond on average, and interpret the result.", a:"Three 'normal' double bonds would be expected to release about 3 × 28.6 = 85.8 kcal; benzene releases only 49.8 kcal, a shortfall of 36 kcal over three bonds, or about 12 kcal per bond on average. This shows each of benzene's carbon-carbon bonds is, on average, meaningfully more stable than an isolated double bond, consistent with delocalized rather than localized double-bond character."},
+  {q:"Reconcile Kekule's oscillation model with modern resonance theory: why does resonance not represent an actual physical interconversion of molecules, and why does this matter for interpreting the VI/VII (1,2-dibromobenzene) problem?", a:"Resonance structures are not real, separately existing molecules that interconvert over time; they are alternative ways of drawing electron distribution for one single, unchanging molecule (the true structure is the hybrid). This matters because it means there is no 'VI' or 'VII' molecule at any instant to separate — there is only one real 1,2-dibromobenzene with delocalized bonding, which is why no isomers were ever isolated, rather than two isomers interconverting too fast to catch (as Kekule's tautomeric model implied)."},
+  {q:"List, in order, the full multi-criterion test a chemist must apply to classify an unfamiliar cyclic hydrocarbon as aromatic, anti-aromatic, or non-aromatic.", a:"(1) Check that the structure is cyclic and contains conjugated π bonds. (2) Check that unhybridized p orbitals overlap continuously around the ring (usually requiring a planar or near-planar geometry) such that delocalization lowers the electronic energy. (3) Count the π electrons and test whether they equal 4n+2 for a whole number n; if yes and criteria 1–2 hold, the compound is aromatic; if the p-orbital system is intact but the electron count fails 4n+2 (e.g., gives 4n), the compound is anti-aromatic; if criterion 1 (cyclic) or the resonance/delocalization requirement fails, the compound is non-aromatic regardless of electron count."},
+  {q:"Explain why the 36 kcal resonance energy can be thought of as an energetic 'cost' that must be paid to force benzene through an addition pathway, while substitution pathways avoid this cost.", a:"Addition reactions break the continuous, delocalized π system, forcing the molecule to give up its 36 kcal of extra stabilization — this energy barrier makes addition intrinsically less favorable. Substitution reactions replace a ring hydrogen while regenerating an intact aromatic ring at the end, so the 36 kcal of resonance stabilization is never sacrificed, making substitution the energetically preferred reaction course."},
+  {q:"Historically, why did the difficulty in solving benzene's structure lie in 'limitations of the structural theory' rather than the molecule's complexity, and what later theoretical concept supplied what was missing?", a:"Classical structural theory (of Kekule's era) could only describe fixed, localized single and double bonds between specific atoms; it had no way to represent electrons shared or spread over more than one bond. Benzene's true bonding (delocalized π electrons) could not be captured until the concept of resonance (and later molecular orbital theory) was introduced, decades after the ring structure itself was proposed."},
+  {q:"Explain why the mono-substitution (1 product) and di-substitution (3 products) isomer-number facts are jointly necessary, and what would remain ambiguous with only the mono-substitution result.", a:"The mono-substitution result alone only proves that all six hydrogens are equivalent — several ring or chain structures (e.g., I and IV) could satisfy this alone. Only the additional di-substitution fact (exactly three isomers, not more or fewer) narrows the possibilities further, eliminating structure IV and uniquely supporting the hexagonal, evenly-spaced-substituent structure (I)."},
+  {q:"Based only on the general reaction pattern shown for benzene's substitution reactions, explain why Friedel-Crafts acylation (RCOCl/AlCl3) yields a ketone rather than an alcohol or ester.", a:"In every listed benzene substitution reaction, an atom or group from the reagent replaces one ring hydrogen while the rest of the reagent's structure is retained intact; since the acyl chloride reagent (RCOCl) already contains the C=O (acyl) group, substitution simply attaches this intact acyl group (RCO–) directly to the ring, producing C6H5COR (a ketone), rather than introducing any new oxygen-hydrogen (alcohol) or additional ester linkage."},
+  {q:"Analyze the reactivity table (KMnO4, Br2/CCl4, HI, H2/Ni) as a unified argument: what single structural conclusion do all four rows jointly support about benzene versus cyclohexene?", a:"In every case, cyclohexene reacts readily (oxidation or addition) under mild conditions, while benzene either fails to react at all or requires vastly harsher conditions. Because these are four chemically distinct reagents (an oxidant, a halogen, a hydrogen halide, and a hydrogenation catalyst) all pointing to the same pattern, the table jointly supports the conclusion that benzene possesses a specially stabilized ring system that generally resists addition/oxidation reactions typical of ordinary alkenes."},
+  {q:"Given that benzene's hydrogenation requires 100–200°C and 1500 lb/in² versus cyclohexene's 25°C and 20 lb/in², connect this qualitative resistance to the 36 kcal resonance stabilization.", a:"The far harsher temperature and pressure needed for benzene reflect the extra activation energy required to disrupt its resonance-stabilized, delocalized π system before hydrogen can add — this extra barrier is directly related to the 36 kcal of resonance energy that must effectively be overcome (destabilizing the ring) before addition can proceed, unlike cyclohexene's isolated, non-stabilized double bond, which adds hydrogen easily."},
+  {q:"Contrast how the 'old' localized Kekule picture and the 'new' delocalized resonance picture would each predict the number of 1,2-dibromobenzene isomers, and explain which one matches experiment.", a:"The old, purely localized Kekule picture (fixed alternating single/double bonds) predicts two distinguishable 1,2-dibromobenzenes (VI and VII, differing in bromine's position relative to the double bonds). The new resonance/delocalized picture treats all C-C bonds as equivalent, so there is only one possible 1,2-dibromobenzene — this matches the experimental fact that only one such isomer has ever been isolated."},
+  {q:"Explain why planarity is a logical necessity for aromaticity's second criterion, even if a non-planar ring's electron count still satisfies 4n+2.", a:"Continuous p-orbital overlap around the ring (needed to delocalize the π electrons and lower the electronic energy) requires all the p orbitals to be parallel to one another. If the ring is twisted or non-planar, the p orbitals point in different, non-aligned directions, breaking the continuous overlap; the system would then behave as isolated, localized π bonds rather than a delocalized aromatic system, even if the electron count numerically equals 4n+2."},
+  {q:"Trace how the isomer-count facts, combined with the resonance/orbital model, together explain why benzene has exactly three (not two, not four) disubstituted isomers.", a:"With all six ring carbons and their attached hydrogens rendered equivalent by delocalized, resonance-averaged bonding, the only way two substituents can differ is by their relative ring-position distance: adjacent (1,2 / ortho), separated by one carbon (1,3 / meta), or directly opposite (1,4 / para). No additional distinct arrangements exist on a symmetric hexagon, so exactly three isomers are possible — matching experiment, whereas a non-equivalent, localized-bond structure would incorrectly predict additional isomers (e.g., the VI/VII splitting)."},
+  {q:"Explain the reasoning behind the 'expected additive' calculation of about 85.8 kcal for cyclohexatriene's hydrogenation, and why the real molecule (benzene) deviates from pure additivity.", a:"The additive estimate assumes each of the three double bonds in a hypothetical, fully localized cyclohexatriene would independently release the same ~28.6 kcal seen for an isolated double bond in cyclohexene, giving 3 × 28.6 ≈ 85.8 kcal. Benzene deviates from this because its π electrons are not confined to three separate double bonds; they are delocalized over the whole ring, lowering the molecule's total energy by 36 kcal relative to the naive localized-bond estimate."},
+  {q:"Reconcile benzene's thermodynamic stability (36 kcal resonance energy) with its chemical reactivity toward electrophiles.", a:"Resonance stabilization lowers the ring's overall (ground-state) energy, making it thermodynamically resistant to reactions (like addition) that would destroy the ring. However, the delocalized π electrons are still more loosely held than σ electrons and remain kinetically available as an electron source to attack by electron-seeking (electrophilic) reagents — so benzene is thermodynamically stable yet still kinetically reactive toward electrophilic substitution specifically, because that pathway lets the ring regenerate its stabilized state after reaction."},
+  {q:"Explain how the historical timeline (benzene known since 1825; ring proposed in 1865; a satisfactory structure only around 1931; a further ten to fifteen years before general adoption) reflects the gap between 'structural formula' and 'electronic structure' in organic chemistry's development.", a:"Kekule's 1865 proposal solved the connectivity problem (which atoms are bonded to which, arranged in a ring) using classical structural theory, but it could not explain benzene's unusual stability, unified bond lengths, or exact reactivity pattern. It took until resonance theory (and orbital/quantum concepts) matured around 1931, and further years for chemists to adopt this new conceptual framework, before the electronic structure (delocalized π bonding) — not just the atomic connectivity — was properly understood."},
+  {q:"A student proposes a five-membered-ring-plus-exocyclic-double-bond structure for C6H6. Using only the two isomer-number tests from the text, outline the two experimental checks needed to test this proposal.", a:"First, check the number of mono-substitution products the proposed structure would give: if any hydrogen positions are non-equivalent, more than one mono-substituted isomer would be predicted, which would contradict benzene's single observed mono-substitution product. Second, if the mono-substitution test is passed, check the number of di-substitution isomers predicted by the structure: it must predict exactly three distinguishable di-substituted isomers to match the observed ortho/meta/para pattern; failing either test would rule the structure out, just as it ruled out II, III, IV, and V."},
+  {q:"Explain what would happen to the relevance of the 4n+2 electron count if a ring's p orbitals were present but interrupted by an intervening sp3 carbon.", a:"An sp3 carbon has no available p orbital in the π system (its fourth valence orbital is used for a sigma bond to hydrogen or another substituent), so it breaks the continuous ring of overlapping p orbitals. Even if the total π-electron count elsewhere in the ring happened to equal 4n+2, the interruption prevents delocalization around the whole ring, so the system fails the second aromaticity criterion and the 4n+2 count becomes irrelevant — the compound cannot be aromatic."},
+  {q:"Explain why no single Kekule structure (I or II alone) can correctly represent benzene's bonding, yet the combined electron-count and orbital-overlap logic of both together can.", a:"Each individual Kekule structure implies fixed, alternating single and double bonds, which would predict unequal bond lengths and (as shown with VI/VII) extra isomers not seen experimentally. Neither structure alone is 'real'; instead, the true molecule is a resonance hybrid whose properties (equal bond lengths, single isomer counts, extra stability) emerge only when both contributing structures — and the associated delocalized p-orbital/π-electron picture — are considered together."},
+  {q:"Trace the causal chain from delocalization to aromatic character, explaining why the same 36 kcal figure is described as both 'resonance energy' and 'the reason for aromatic properties.'", a:"Delocalization of the π electrons over the ring lowers the molecule's electronic energy by 36 kcal (the resonance energy) relative to a hypothetical localized structure. This lower energy makes the ring resistant to addition reactions that would destroy it, so the molecule instead reacts by substitution, preserving the ring — and it is precisely this whole package of behaviors (resistance to addition, preference for substitution, extra stability) that is collectively defined as 'aromatic properties.' Hence the 36 kcal of resonance energy is the underlying cause of the observed aromatic character."},
+  {q:"Compare the historical isomer-counting method of structure determination with the modern orbital/Hückel approach: what does the newer approach explain that the older method could not?", a:"Isomer counting (mono- and di-substitution products) could only tell chemists how many distinguishable structures were consistent with the experimental data, without explaining *why* those structures should be especially stable or reactive in a particular way. The orbital/Hückel approach explains the underlying physical reason: continuous p-orbital overlap and a 4n+2 electron count produce a genuine energy-lowering delocalized system, accounting for *why* exactly this arrangement (and not others) is uniquely stable and aromatic, rather than just cataloguing isomer numbers."},
+  {q:"Verify, using Hückel's Rule, whether a hypothetical planar, cyclic, fully conjugated hydrocarbon with 14 π electrons is aromatic, and relate this to the pattern given in the text.", a:"Set 4n+2 = 14, giving n = 3, a whole number, so Hückel's Rule is satisfied and the compound is aromatic — consistent with the stated aromatic series of 2, 6, 10, 14, … π electrons."},
+  {q:"Explain how benzene's electrophile-attracting behavior follows directly from the physical picture of two π-electron clouds located outside the σ-bond framework.", a:"Because the π electrons occupy diffuse doughnut-shaped clouds above and below the plane of the σ-bonded ring skeleton, they are spatially exposed and not tightly confined between any two specific nuclei (unlike σ electrons). This exposed, loosely held electron density is easily attracted toward an electron-poor (electrophilic) reagent approaching the ring face, making benzene's π system the natural site of reactivity for electrophilic substitution."},
+  {q:"Explain the shared underlying driving force for all five substitution reactions of benzene (nitration, sulfonation, halogenation, Friedel-Crafts alkylation, Friedel-Crafts acylation).", a:"In every case, an electrophilic species is attracted to and reacts with the ring's delocalized π electrons; because the resonance-stabilized ring strongly resists addition (which would destroy that stabilization), the reaction instead proceeds by displacing a ring hydrogen (substitution), which restores the intact aromatic ring at the end and is thus the energetically favored pathway shared across all five reaction types."},
+  {q:"A compound's calculated (localized-structure) heat of hydrogenation is 90 kcal but its measured value is 60 kcal. Using the logic in the text, what can you conclude?", a:"The compound has a resonance (stabilization) energy of about 30 kcal (90 − 60), analogous to benzene's 36 kcal shortfall; this large resonance energy is consistent with (though not by itself proof of) an aromatic, delocalized ring system, since such a substantial stabilization mirrors the pattern used to identify benzene's aromatic character."},
+  {q:"Explain why the resonance description makes the question 'which of VI or VII is present at a given instant' meaningless in modern theory, unlike in Kekule's own interpretation.", a:"Under Kekule's tautomeric interpretation, VI and VII were treated as two real, physically distinct molecules that interconvert over time, so in principle one could ask which form exists 'right now.' In modern resonance theory, VI and VII are not separate real molecules at all — they are two idealized contributing structures used to describe one single, unchanging, delocalized molecule; since neither contributing structure is the actual molecule, asking which one 'is present' at an instant is a category error, not a meaningful physical question."},
+  {q:"Using the phrase 'the product can itself undergo further substitution of the same kind,' argue why this is evidence that the aromatic structure — not just a small fragment — survives each individual substitution step.", a:"If the underlying benzene ring were disrupted or consumed during a substitution reaction, the product would no longer be expected to show benzene's characteristic reactivity pattern. The fact that each substituted product (e.g., chlorobenzene, nitrobenzene) can undergo yet another electrophilic substitution reaction, behaving just like benzene itself, is direct chemical evidence that the full aromatic ring system — not merely a fragment of it — remains intact throughout the reaction."},
+  {q:"Explain why delocalized π bonding necessarily predicts equal C-C bond lengths, whereas a localized alternating-bond structure would not.", a:"In a delocalized system, each carbon-carbon bond has the same fractional double-bond character (partway between a full single and full double bond) because the π electron density is spread evenly around the ring; equal electron density between every pair of adjacent carbons produces equal bond lengths. In a localized, alternating structure, some bonds would have full double-bond character (shorter) and others full single-bond character (longer), producing two distinct bond lengths rather than one uniform value — which is not what X-ray diffraction observes."},
+  {q:"Analyze why planarity appears both as a structural conclusion (orbital picture) and as a stated criterion for aromaticity (Hückel section), explaining the shared physical reason.", a:"In both contexts, planarity is required because it is the geometric condition that allows all the carbons' unhybridized p orbitals to align parallel to one another, enabling continuous, maximal overlap and hence delocalization of the π electrons around the entire ring. Whether described as an observed structural fact about benzene or as a general requirement for any aromatic compound, the underlying physical reason is identical: only a flat arrangement permits the p orbitals to overlap all the way around the ring."},
+  {q:"Explain why benzene's resistance to KMnO4 oxidation, Br2/CCl4 addition, and HI addition — three chemically very different reagents — all points to the same underlying structural cause.", a:"Despite targeting the ring by different mechanisms (oxidative cleavage, electrophilic addition, and acid-catalyzed addition, respectively), all three reagents would need to disrupt the same resonance-stabilized, delocalized π system in order to react. Because benzene resists all three despite their mechanistic differences, the common explanation is not three separate coincidences but a single underlying cause: the extra 36 kcal of aromatic stabilization that makes disruption of the ring energetically unfavorable regardless of which reagent attempts it."},
+  {q:"Construct a comprehensive, multi-line argument — combining bond-length, thermochemical, and reactivity evidence — for why benzene must be described as a resonance hybrid rather than either Kekule structure alone.", a:"(1) Bond lengths: all six C-C bonds measure a uniform 1.39 Å, intermediate between single (~1.48 Å) and double (~1.34 Å), inconsistent with any fixed alternating-bond Kekule structure. (2) Thermochemistry: benzene's observed heat of hydrogenation (49.8 kcal) is 36 kcal less than the value calculated for a localized 'cyclohexatriene' (85.8 kcal), showing benzene is unusually stabilized. (3) Reactivity: benzene resists addition reactions (KMnO4, Br2/CCl4, HI, and only slow H2/Ni even under extreme conditions) that a localized triene structure should undergo readily, and instead undergoes substitution that preserves the ring. Each independent line of evidence is inconsistent with a single fixed-bond Kekule structure but is fully explained by treating benzene as a resonance hybrid of two (or more) equivalent contributing structures with delocalized π electrons."}
+];
+
+const flashLevels = [
+  {id:'easy', label:'Level 1 · Easy (60)', data:flashEasy},
+  {id:'medium', label:'Level 2 · Medium (50)', data:flashMedium},
+  {id:'hard', label:'Level 3 · Hard (40)', data:flashHard}
+];
+let fcLevel = 0;
 let fcIndex = 0;
 function buildCards(){
   const wrap = document.createElement('div');
+  const tabsHtml = flashLevels.map((lv,i)=>`<button data-lvl="${i}" class="${i===fcLevel?'on':''}">${lv.label}</button>`).join('');
   wrap.innerHTML = `
+    <div class="diagram-controls" id="fcLevelTabs">${tabsHtml}</div>
     <div class="fc-toolbar">
       <button id="fcPrev">‹ Prev</button>
       <button id="fcFlip">Flip</button>
@@ -690,66 +821,203 @@ function buildCards(){
         </div>
       </div>
     </div>`;
+  function currentData(){ return flashLevels[fcLevel].data; }
   function render(){
-    wrap.querySelector('#fcQ').textContent = flashData[fcIndex].q;
-    wrap.querySelector('#fcA').textContent = flashData[fcIndex].a;
-    wrap.querySelector('#fcCount').textContent = `${fcIndex+1} / ${flashData.length}`;
+    const data = currentData();
+    wrap.querySelector('#fcQ').textContent = data[fcIndex].q;
+    wrap.querySelector('#fcA').textContent = data[fcIndex].a;
+    wrap.querySelector('#fcCount').textContent = `${fcIndex+1} / ${data.length}`;
     wrap.querySelector('#fcCard').classList.remove('flipped');
+  }
+  function bindTabs(){
+    wrap.querySelectorAll('#fcLevelTabs button').forEach(btn=>{
+      btn.onclick = ()=>{
+        fcLevel = parseInt(btn.dataset.lvl,10);
+        fcIndex = 0;
+        wrap.querySelectorAll('#fcLevelTabs button').forEach(b=>b.classList.remove('on'));
+        btn.classList.add('on');
+        render();
+      };
+    });
   }
   setTimeout(()=>{
     render();
+    bindTabs();
     wrap.querySelector('#fcCard').onclick = ()=> wrap.querySelector('#fcCard').classList.toggle('flipped');
     wrap.querySelector('#fcFlip').onclick = ()=> wrap.querySelector('#fcCard').classList.toggle('flipped');
-    wrap.querySelector('#fcNext').onclick = ()=>{ fcIndex=(fcIndex+1)%flashData.length; render(); };
-    wrap.querySelector('#fcPrev').onclick = ()=>{ fcIndex=(fcIndex-1+flashData.length)%flashData.length; render(); };
-    wrap.querySelector('#fcShuffle').onclick = ()=>{ fcIndex = Math.floor(Math.random()*flashData.length); render(); };
+    wrap.querySelector('#fcNext').onclick = ()=>{ const d=currentData(); fcIndex=(fcIndex+1)%d.length; render(); };
+    wrap.querySelector('#fcPrev').onclick = ()=>{ const d=currentData(); fcIndex=(fcIndex-1+d.length)%d.length; render(); };
+    wrap.querySelector('#fcShuffle').onclick = ()=>{ const d=currentData(); fcIndex = Math.floor(Math.random()*d.length); render(); };
   },0);
   return wrap;
 }
 
 /* ============================================================
-   5. QUIZ BANK
+   5. QUIZ BANK  (3 difficulty levels)
    ============================================================ */
-const quizData = [
-  {q:"What class of compounds resembles benzene in chemical behaviour?", opts:["Aliphatic compounds","Aromatic compounds","Alicyclic compounds","Heterocyclic compounds"], correct:1},
+const quizEasy = [
+  {q:"Organic chemistry is the branch of chemistry that studies:", opts:["Metals and alloys","Carbon and its compounds","Only gases","Radioactive elements"], correct:1},
+  {q:"All organic compounds are classified into which two broad classes?", opts:["Acidic and basic","Aliphatic and Aromatic","Solid and liquid","Natural and synthetic"], correct:1},
+  {q:"Which of the following is an aliphatic compound family?", opts:["Alkenes","Aromatic rings","Benzene derivatives only","None of these"], correct:0},
+  {q:"Aromatic compounds are defined as compounds that resemble which substance in chemical behavior?", opts:["Methane","Benzene","Ethanol","Cyclohexane"], correct:1},
   {q:"What is the molecular formula of benzene?", opts:["C6H12","C6H6","C5H6","C6H5"], correct:1},
-  {q:"Who first proposed the ring structure of benzene, and in what year?", opts:["Dewar, 1867","Kekule, 1865","Hückel, 1931","Faraday, 1825"], correct:1},
-  {q:"In what year was benzene first known (per the historical record)?", opts:["1858","1825","1865","1931"], correct:1},
-  {q:"How many mono-bromo substitution products does benzene yield?", opts:["Two","Three","One","Four"], correct:2},
-  {q:"Benzene giving only one mono-substitution product proves that:", opts:["All hydrogens are equivalent","Benzene has a fixed double bond","Benzene is non-planar","Benzene has only 3 carbons"], correct:0},
-  {q:"How many isomeric di-substitution products does benzene yield?", opts:["Two","Four","Three","Six"], correct:2},
-  {q:"The three dibromobenzene isomers are called:", opts:["cis, trans, gem","ortho, meta, para","alpha, beta, gamma","syn, anti, meso"], correct:1},
-  {q:"An early proposed structure was rejected because it predicted two isomeric mono-bromo derivatives. This shows that structure had:", opts:["Non-equivalent hydrogens","Too many carbons","No ring","No hydrogens"], correct:0},
-  {q:"Kekule explained why the two possible 1,2-dibromobenzenes aren't separately isolated by proposing:", opts:["Resonance theory","Rapid oscillation between two ring forms","A five-membered ring","Free rotation of the ring"], correct:1},
-  {q:"Compared with cyclohexene, benzene reacting with Br2/CCl4 in the dark:", opts:["Reacts explosively","Shows no reaction","Reacts slower but completely","Forms a precipitate"], correct:1},
-  {q:"Benzene's characteristic reaction type is:", opts:["Addition","Elimination","Substitution","Rearrangement"], correct:2},
-  {q:"Heat of hydrogenation is defined as:", opts:["Heat absorbed during combustion","Heat evolved hydrogenating one mole of unsaturated compound","Heat needed to break a C–C bond","Heat released during nitration"], correct:1},
-  {q:"The observed heat of hydrogenation of benzene is about:", opts:["85.8 kcal","55.4 kcal","49.8 kcal","28.6 kcal"], correct:2},
-  {q:"The calculated heat of hydrogenation for hypothetical 'cyclohexatriene' is about:", opts:["28.6 kcal","55.4 kcal","85.8 kcal","100 kcal"], correct:2},
-  {q:"Benzene's resonance energy is:", opts:["0 kcal","36 kcal","49.8 kcal","85.8 kcal"], correct:1},
-  {q:"The heat of hydrogenation of cyclohexene is:", opts:["55.4 kcal","28.6 kcal","49.8 kcal","36 kcal"], correct:1},
-  {q:"All C–C bond lengths in benzene are:", opts:["Equal, ~1.39 Å","Alternating 1.34 and 1.48 Å","Equal, ~1.54 Å","Equal, ~1.20 Å"], correct:0},
-  {q:"A typical C=C double bond length is about:", opts:["1.54 Å","1.34 Å","1.39 Å","1.48 Å"], correct:1},
-  {q:"Resonance is best described as:", opts:["Rapid physical vibration of atoms","A set of structures differing only in electron arrangement, whose hybrid is the real molecule","A single fixed Lewis structure","An isomerization reaction"], correct:1},
-  {q:"Each carbon in benzene is hybridized as:", opts:["sp","sp2","sp3","sp3d"], correct:1},
-  {q:"The bond angle around each carbon in the benzene ring is:", opts:["109.5°","90°","120°","180°"], correct:2},
-  {q:"The unhybridized p orbitals on benzene's carbons form:", opts:["A single localized double bond","Two continuous doughnut-shaped π electron clouds above and below the ring","A triangular electron cloud","No overlap at all"], correct:1},
-  {q:"Benzene favors substitution over addition mainly because addition would:", opts:["Add too many hydrogens","Destroy the resonance-stabilized aromatic ring","Require no catalyst","Produce only one product"], correct:1},
-  {q:"The hexagon-with-inscribed-circle symbol for benzene represents:", opts:["A single Kekule structure","The hybrid of the two Kekule resonance structures","A cyclohexane ring","An aliphatic compound"], correct:1},
-  {q:"According to Hückel's Rule, an aromatic cyclic planar conjugated system has a π-electron count equal to:", opts:["4n","4n+2","2n+4","n+2"], correct:1},
-  {q:"Which π-electron count is aromatic by Hückel's Rule?", opts:["4","6","8","12"], correct:1},
-  {q:"A cyclic, planar, conjugated system with 4 π electrons (n = 1/2, not a whole number) is classified as:", opts:["Aromatic","Anti-aromatic","Aliphatic","Non-cyclic"], correct:1},
-  {q:"Besides being cyclic with 4n+2 π electrons, aromaticity also requires the system to be:", opts:["Ionic","Planar, with continuous overlapping p orbitals","Colored","Insoluble in water"], correct:1},
+  {q:"Benzene has been known since approximately what year?", opts:["1901","1931","1825","1865"], correct:2},
+  {q:"A satisfactory structure for benzene was not advanced until about:", opts:["1858","1931","1825","1900"], correct:1},
+  {q:"Who proposed, in 1858, that carbon atoms can join to form chains?", opts:["August Kekule","Erich Hückel","Michael Faraday","J.J. Thomson"], correct:0},
+  {q:"In what year did Kekule propose that carbon chains can close to form a ring (benzene)?", opts:["1858","1931","1865","1825"], correct:2},
+  {q:"Isomers are compounds that:", opts:["Have different formulae but same properties","Have identical formulae but differ in properties/arrangement","Are always gases","Never react with acids"], correct:1},
+  {q:"How many carbon atoms are present in one molecule of benzene?", opts:["Five","Six","Four","Eight"], correct:1},
+  {q:"How many hydrogen atoms are present in one molecule of benzene?", opts:["Six","Twelve","Five","Four"], correct:0},
+  {q:"What is the molecular formula of bromobenzene?", opts:["C6H6Br","C6H5Br","C6H4Br2","C6H5Br2"], correct:1},
+  {q:"What is the molecular formula of nitrobenzene?", opts:["C6H5NO2","C6H6NO2","C6H4(NO2)2","C6H5NO3"], correct:0},
+  {q:"How many mono-substitution products (C6H5Y) does benzene give?", opts:["Two","Three","One","Four"], correct:2},
+  {q:"How many isomeric di-substitution products does benzene give?", opts:["Two","Three","Four","Six"], correct:1},
+  {q:"The three di-substitution isomers of benzene are named:", opts:["cis, trans, gem","ortho, meta, para","syn, anti, meso","alpha, beta, gamma"], correct:1},
+  {q:"Benzene's characteristic reaction type is:", opts:["Addition","Substitution","Elimination","Polymerization"], correct:1},
+  {q:"Cyclohexene reacts with Br2/CCl4 (in the dark) by:", opts:["Rapid addition","No reaction","Slow oxidation","Explosive decomposition"], correct:0},
+  {q:"Benzene reacts with Br2/CCl4 (in the dark) by:", opts:["Rapid addition","No reaction","Rapid substitution","Reduction"], correct:1},
+  {q:"What catalyst is used in the halogenation of benzene with Cl2 or Br2?", opts:["Ni","Fe","AlCl3 only","H2SO4 only"], correct:1},
+  {q:"What catalyst is required for Friedel-Crafts alkylation and acylation?", opts:["Fe","Ni","AlCl3","KMnO4"], correct:2},
+  {q:"What acid is used as catalyst in the nitration of benzene?", opts:["HCl","H2SO4","HNO3 alone","Acetic acid"], correct:1},
+  {q:"Sulfonation of benzene produces:", opts:["Nitrobenzene","Benzenesulfonic acid","Chlorobenzene","Toluene"], correct:1},
   {q:"Methylbenzene is commonly known as:", opts:["Aniline","Phenol","Toluene","Benzoic acid"], correct:2},
   {q:"Aminobenzene is commonly known as:", opts:["Toluene","Aniline","Phenol","Benzenesulfonic acid"], correct:1},
   {q:"Hydroxybenzene is commonly known as:", opts:["Phenol","Aniline","Toluene","Benzoic acid"], correct:0},
-  {q:"Nitration of benzene uses which reagent/catalyst combination?", opts:["Cl2 with Fe","HNO3 with H2SO4","RCl with AlCl3","SO3 alone"], correct:1},
-  {q:"Halogenation of benzene (e.g. with Cl2) requires which catalyst?", opts:["AlCl3","H2SO4","Fe","Ni"], correct:2},
-  {q:"Friedel-Crafts alkylation and acylation both require which catalyst?", opts:["Fe","H2SO4","AlCl3","SO3"], correct:2},
-  {q:"Sulfonation of benzene produces:", opts:["Nitrobenzene","Benzenesulfonic acid","Chlorobenzene","An alkylbenzene"], correct:1},
-  {q:"When two different substituents are attached and neither gives a special name, the compound is named by:", opts:["Numbers only","Naming both groups successively + '-benzene'","Using only 'ortho'","Using Greek letters"], correct:1},
-  {q:"When three or more groups are attached to the ring, their relative positions are shown using:", opts:["Ortho/meta/para only","Numbers","Roman numerals","Colors"], correct:1}
+  {q:"Heat of hydrogenation is defined as the heat evolved when:", opts:["A mole of alkane is burned","A mole of an unsaturated compound is hydrogenated","A mole of acid is neutralized","A ring is opened by hydrolysis"], correct:1},
+  {q:"The heat of hydrogenation of cyclohexene is about:", opts:["55.4 kcal","85.8 kcal","28.6 kcal","49.8 kcal"], correct:2},
+  {q:"The observed heat of hydrogenation of cyclohexadiene is about:", opts:["28.6 kcal","55.4 kcal","85.8 kcal","36 kcal"], correct:1},
+  {q:"The observed heat of hydrogenation of benzene is about:", opts:["85.8 kcal","55.4 kcal","28.6 kcal","49.8 kcal"], correct:3},
+  {q:"Benzene's resonance (stabilization) energy is:", opts:["0 kcal","36 kcal","49.8 kcal","85.8 kcal"], correct:1},
+  {q:"All carbon-carbon bond lengths in benzene are:", opts:["Alternating short and long","Equal, about 1.39 Å","Equal, about 1.54 Å","Equal, about 1.20 Å"], correct:1},
+  {q:"A typical carbon-carbon double bond length is about:", opts:["1.54 Å","1.34 Å","1.39 Å","1.48 Å"], correct:1},
+  {q:"What hybridization do the carbons in benzene use for sigma bonding?", opts:["sp3","sp","sp2","dsp2"], correct:2},
+  {q:"The bond angle around each carbon in the benzene ring is:", opts:["109.5°","90°","120°","180°"], correct:2},
+  {q:"Benzene is best described as a:", opts:["Twisted, non-planar molecule","Flat (planar) molecule","Spherical molecule","Linear molecule"], correct:1},
+  {q:"The 'extra' six electrons in benzene, beyond the sigma framework, occupy:", opts:["d orbitals","s orbitals","Unhybridized p orbitals","f orbitals"], correct:2},
+  {q:"Resonance is defined as:", opts:["A change in molecular formula","Structures differing only in arrangement of electrons","A type of addition reaction","A measurement of bond angle"], correct:1},
+  {q:"According to Hückel's Rule, an aromatic system must have a π-electron count equal to:", opts:["4n","4n+2","2n","n+2"], correct:1},
+  {q:"Which of these π-electron counts is aromatic according to Hückel's Rule?", opts:["4","6","8","12"], correct:1},
+  {q:"Which of the following is NOT one of the five classic substitution reactions of benzene listed in the text?", opts:["Nitration","Sulfonation","Hydrogenation","Halogenation"], correct:2},
+  {q:"Benzene derivatives such as chlorobenzene are named by:", opts:["Adding a number before benzene","Prefixing the substituent name to 'benzene'","Using only Greek letters","Always using a special unrelated name"], correct:1},
+  {q:"The prefixes ortho, meta, and para describe:", opts:["Molecular weight","The relative positions of two substituents on a ring","The color of a compound","The boiling point"], correct:1},
+  {q:"Benzene with a COOH group attached is called:", opts:["Phenol","Aniline","Benzoic acid","Toluene"], correct:2},
+  {q:"Benzene with an SO3H group attached is called:", opts:["Benzenesulfonic acid","Nitrobenzene","Bromobenzene","Toluene"], correct:0},
+  {q:"When three or more substituents are attached to a benzene ring, their positions are indicated using:", opts:["Ortho/meta/para only","Numbers (locants)","Colors","Roman numerals"], correct:1},
+  {q:"Kekule described the benzene molecule, in his own words, as:", opts:["A static, rigid triangle","A dynamic thing whose form 'whirled mockingly'","A perfectly spherical cage","An unstable gas"], correct:1},
+  {q:"Halogenation of benzene with Cl2 (using Fe) produces:", opts:["Bromobenzene + HBr","Chlorobenzene + HCl","Nitrobenzene + H2O","Toluene + HCl"], correct:1},
+  {q:"Halogenation of benzene with Br2 (using Fe) produces:", opts:["Chlorobenzene + HCl","Bromobenzene + HBr","Benzenesulfonic acid","An alkylbenzene"], correct:1},
+  {q:"Friedel-Crafts acylation of benzene (RCOCl/AlCl3) produces:", opts:["An alkylbenzene","A ketone","An alcohol","A carboxylic acid"], correct:1},
+  {q:"Friedel-Crafts alkylation of benzene (RCl/AlCl3) produces:", opts:["A ketone","An alkylbenzene","Benzenesulfonic acid","Nitrobenzene"], correct:1},
+  {q:"Cyclohexene reacting with cold, dilute, aqueous KMnO4 undergoes:", opts:["No reaction","Rapid oxidation","Slow substitution","Explosive combustion"], correct:1},
+  {q:"Benzene reacting with cold, dilute, aqueous KMnO4 undergoes:", opts:["Rapid oxidation","No reaction","Rapid reduction","Rapid addition"], correct:1},
+  {q:"How many π electrons are delocalized in the aromatic system of benzene?", opts:["Four","Six","Eight","Two"], correct:1},
+  {q:"The two continuous electron clouds above and below the plane of the benzene ring are described as:", opts:["Cubic","Doughnut-shaped","Triangular","Linear"], correct:1},
+  {q:"The benzene ring is commonly represented in shorthand as:", opts:["A square with a dot","A hexagon with an inscribed circle","A pentagon with an X","A triangle with a line"], correct:1},
+  {q:"Aliphatic compounds include open-chain compounds and cyclic compounds resembling:", opts:["Only benzene rings","Alkanes, alkenes, and alkynes","Only aromatic rings","Only acids"], correct:1},
+  {q:"H2 with a Ni catalyst hydrogenates cyclohexene under mild conditions of about:", opts:["100–200°C, 1500 lb/in²","25°C, 20 lb/in²","0°C, 1 lb/in²","500°C, 3000 lb/in²"], correct:1},
+  {q:"Which reagent/catalyst pair is used for the nitration of benzene?", opts:["Cl2 with Fe","HONO2 with H2SO4","RCl with AlCl3","H2 with Ni"], correct:1}
 ];
+const quizMedium = [
+  {q:"Structure V was rejected as benzene's structure mainly because:", opts:["It has too many carbons","It would give two isomeric mono-bromo derivatives (non-equivalent H's)","It is too stable","It contains no hydrogen"], correct:1},
+  {q:"After applying the mono-substitution isomer test, which structures remained possible candidates?", opts:["II and III","I and IV","III and V","Only V"], correct:1},
+  {q:"Structure IV was eliminated specifically because:", opts:["It failed the mono-substitution test","It failed to predict exactly three di-substitution isomers","It had no carbon atoms","It was too symmetric"], correct:1},
+  {q:"Closer examination of structure I showed a potential problem regarding 1,2-dibromobenzene, namely:", opts:["It would give no dibromo isomers at all","It predicted two distinguishable 1,2-dibromo isomers (VI and VII)","It predicted four isomers","It predicted only a tribromo product"], correct:1},
+  {q:"Kekule resolved the VI/VII isomer problem by proposing that:", opts:["The two forms are entirely different compounds","The ring rapidly oscillates between two structures, so VI and VII interconvert too fast to separate","Benzene has no ring at all","Bromine cannot bond to benzene"], correct:1},
+  {q:"Kekule's 'oscillation' idea was later understood to be essentially equivalent to the concept of:", opts:["Isomerism","Tautomerism","Resonance only (in the modern static-hybrid sense)","Catalysis"], correct:1},
+  {q:"Compared to cyclohexene, benzene's hydrogenation with H2/Ni requires:", opts:["Milder conditions","Much harsher conditions (higher temperature and pressure)","Exactly the same conditions","No catalyst at all"], correct:1},
+  {q:"Cyclohexadiene's observed heat of hydrogenation (55.4 kcal) is approximately:", opts:["Half of cyclohexene's value","Twice cyclohexene's value","Equal to cyclohexene's value","Three times cyclohexene's value"], correct:1},
+  {q:"The 'expected' (calculated) heat of hydrogenation for hypothetical cyclohexatriene, based on simple additivity, is about:", opts:["28.6 kcal","55.4 kcal","85.8 kcal","36 kcal"], correct:2},
+  {q:"The difference between benzene's calculated (85.8 kcal) and observed (49.8 kcal) heat of hydrogenation is called:", opts:["Activation energy","Resonance energy","Ionization energy","Lattice energy"], correct:1},
+  {q:"Benzene evolving 36 kcal less heat than predicted upon hydrogenation means that benzene:", opts:["Contains 36 kcal more energy than predicted","Contains 36 kcal less energy than predicted","Has no measurable energy","Is unstable"], correct:1},
+  {q:"If Kekule's structure truly had alternating single and double bonds, X-ray diffraction should show:", opts:["All bonds equal at 1.39 Å","Three short (~1.34 Å) and three long (~1.48 Å) bonds","No bonds at all","Bonds longer than 2.0 Å"], correct:1},
+  {q:"The fact that X-ray diffraction shows all six C-C bonds in benzene equal at 1.39 Å supports:", opts:["A fixed alternating-bond structure","A resonance-hybrid (delocalized) structure","No bonding between carbons","Benzene being non-cyclic"], correct:1},
+  {q:"Which two Kekule structures are described as meeting the conditions required for resonance?", opts:["I and IV","I and II","III and V","II and IV"], correct:1},
+  {q:"Once it is realized that all C-C bonds in benzene are equivalent, the number of expected di-substitution isomers becomes:", opts:["Two","Exactly three, matching experiment","Five","Indeterminate"], correct:1},
+  {q:"The text describes benzene's 'unusual' stability as:", opts:["Truly inexplicable","Not unusual at all once resonance is understood","Caused by an external catalyst","Only true at low temperature"], correct:1},
+  {q:"The first stage of benzene's hydrogenation (forming cyclohexadiene) requires about:", opts:["28.6 kcal released","5.6 kcal absorbed (required)","55.4 kcal released","0 kcal (no energy change)"], correct:1},
+  {q:"Compared with cyclohexene's hydrogenation (28.6 kcal released, favorable), the first stage of benzene's hydrogenation is:", opts:["Equally favorable","Energetically unfavorable, since it destroys ring stabilization","Twice as favorable","Impossible under any conditions"], correct:1},
+  {q:"In benzene, each carbon's three sp2 orbitals are arranged:", opts:["At random angles","In the same plane, pointing to corners of an equilateral triangle","Perpendicular to the ring","In a tetrahedral arrangement"], correct:1},
+  {q:"Before pi-bond formation, each carbon's unhybridized p orbital in benzene is occupied by:", opts:["Two paired electrons","A single electron","No electrons","Three electrons"], correct:1},
+  {q:"Unlike in ethylene, the p orbital of each benzene carbon overlaps:", opts:["Only with the p orbital of one specific neighbor","Equally well with p orbitals of both neighboring carbons","With no other p orbital","Only with an s orbital"], correct:1},
+  {q:"Delocalization of the π electrons over the benzene ring results in:", opts:["An increase in the molecule's energy","A lowering of the molecule's electronic energy","No change in stability","Loss of all π electrons"], correct:1},
+  {q:"Despite being delocalized, benzene's π electrons are:", opts:["More tightly held than σ electrons","More loosely held than σ electrons","Completely immobile","Identical in energy to core electrons"], correct:1},
+  {q:"Because of resonance stabilization, benzene's electrophilic reactions typically lead to:", opts:["Addition, destroying the ring","Substitution, preserving the ring","Combustion only","No reaction at all"], correct:1},
+  {q:"The hexagon-with-inscribed-circle symbol for benzene represents:", opts:["A distinct third Kekule structure with its own fixed bonds","The hybrid of the two Kekule resonance structures","A non-aromatic compound","An unstable radical"], correct:1},
+  {q:"According to the text, one of the three criteria for aromaticity requires that delocalization of π electrons over the ring must:", opts:["Raise the electronic energy","Lower the electronic energy","Have no energetic effect","Only apply to benzene itself"], correct:1},
+  {q:"A cyclic, planar, conjugated system with 6 π electrons (4n+2=6, n=1) is classified as:", opts:["Anti-aromatic","Aromatic","Non-cyclic","Non-aromatic due to too few electrons"], correct:1},
+  {q:"A cyclic, planar, conjugated system with 4 π electrons (4n+2=4, n=1/2) is classified as:", opts:["Aromatic","Anti-aromatic (n is not a whole number)","Non-cyclic","Ionic"], correct:1},
+  {q:"A cyclic system with 2 π electrons but lacking resonance/delocalization is:", opts:["Aromatic, since n=0 is a whole number","Not aromatic, despite satisfying the electron count, because it lacks resonance","Anti-aromatic","Undefined"], correct:1},
+  {q:"A non-cyclic system with 6 π electrons and delocalization is:", opts:["Aromatic","Not aromatic, because it is not cyclic","Anti-aromatic","Undetermined"], correct:1},
+  {q:"When two different substituents are on a benzene ring and neither gives the molecule a special name, the compound is named by:", opts:["Using numbers only","Naming both groups successively, ending in '-benzene'","A completely unrelated trivial name","Using only the word 'benzene'"], correct:1},
+  {q:"When one of two substituents on a ring is the type that gives a special name (e.g., NH2 or OH), the compound is named:", opts:["As a plain '-benzene' derivative only","As a derivative of that special compound (e.g., nitrotoluene, bromophenol)","Using Roman numerals only","With no reference to the special name"], correct:1},
+  {q:"Numbers (rather than ortho/meta/para) are required for naming positions when a benzene ring has:", opts:["Only one substituent","Exactly two substituents","Three or more substituents","No substituents"], correct:2},
+  {q:"Benzene reacting with Br2/CCl4 in the dark showing 'no reaction', compared with cyclohexene's rapid addition, is evidence that:", opts:["Benzene is more reactive than cyclohexene","Benzene resists the typical addition reactions of alkenes","Benzene contains no double bonds at all","Cyclohexene is aromatic"], correct:1},
+  {q:"Benzene giving only ONE mono-substitution product proves that:", opts:["Benzene has non-equivalent hydrogens","All six hydrogens in benzene are exactly equivalent","Benzene has only one hydrogen","Benzene cannot be substituted"], correct:1},
+  {q:"The fact that benzene gives exactly THREE di-substitution isomers (not two or four) is significant because it:", opts:["Is irrelevant to structure determination","Provides an additional, independent constraint beyond the mono-substitution evidence","Proves benzene is non-cyclic","Disproves the ring structure entirely"], correct:1},
+  {q:"According to the text, the historical difficulty in solving benzene's structure was mainly due to:", opts:["The molecule's excessive complexity","Limitations of the structural theory available at the time","Lack of benzene samples","Benzene's radioactivity"], correct:1},
+  {q:"About how long after Kekule's 1865 proposal did organic chemists generally begin using the accepted benzene structure?", opts:["Immediately","About 10–15 years after a satisfactory structure (~1931) was advanced","Within one year","Over 200 years"], correct:1},
+  {q:"Aliphatic compounds are defined mainly by their:", opts:["Chemical behaviour resembling benzene","Chain structure (open-chain or resembling cyclic analogs)","Radioactivity","Boiling point"], correct:1},
+  {q:"Friedel-Crafts acylation gives a ketone rather than a simple alkylbenzene because:", opts:["The reagent is an alkyl halide (RCl)","The reagent is an acyl chloride (RCOCl), which retains its C=O group","AlCl3 adds oxygen to the ring","The reaction always forms an alcohol"], correct:1},
+  {q:"In the halogenation of benzene, the catalyst Fe functions to:", opts:["Prevent any reaction from happening","Enable the substitution reaction between benzene and Cl2 or Br2 to proceed","Convert benzene into cyclohexane","Absorb the released HCl or HBr permanently"], correct:1},
+  {q:"AlCl3 is required in both Friedel-Crafts alkylation and acylation because it:", opts:["Is a byproduct, not a catalyst","Acts as the catalyst that activates the reagent for substitution","Is the source of the ring's hydrogens","Prevents the reaction from occurring"], correct:1},
+  {q:"Compared to nitration (HONO2/H2SO4 → nitrobenzene + H2O), sulfonation of benzene uses:", opts:["HOSO3H with SO3, giving benzenesulfonic acid + H2O","RCl with AlCl3, giving an alkylbenzene","Cl2 with Fe, giving chlorobenzene","H2 with Ni, giving cyclohexane"], correct:0},
+  {q:"The fact that a mono-substituted benzene product can undergo further substitution 'of the same kind' indicates that:", opts:["The benzene ring has been destroyed","The benzene ring's characteristic structure has been retained","The compound is no longer aromatic","No further reaction is possible"], correct:1},
+  {q:"Recognizing equivalent, delocalized C-C bonds in benzene resolves the isomer-count problem by explaining why there are:", opts:["Exactly three di-substitution isomers, not more (like VI/VII)","No possible di-substitution isomers","Only aliphatic isomers","Infinite isomers"], correct:0},
+  {q:"The overall reason benzene resists reactions that would destroy the ring, but readily undergoes reactions that preserve it, is:", opts:["Random chance","The resonance-stabilized aromatic ring makes ring-preserving pathways energetically favored","Benzene has no double bonds","Benzene is not a real hexagon"], correct:1},
+  {q:"The observed heat of hydrogenation of cyclohexadiene (55.4 kcal) is slightly less than double cyclohexene's value (57.2 kcal calculated), suggesting:", opts:["Cyclohexadiene is aromatic","Ordinary conjugation gives only a small stabilization, unlike benzene's large resonance energy","Cyclohexadiene is less stable than expected","There is no conjugation in dienes"], correct:1},
+  {q:"Which combination of facts was needed (not either alone) to arrive at benzene's accepted structure?", opts:["Only the mono-substitution isomer count","Only molecular weight","Both the mono- and di-substitution isomer counts together","Only the color of benzene"], correct:2},
+  {q:"Why does the text emphasize that isomer number evidence, not molecular complexity, was the real obstacle to solving benzene's structure?", opts:["Because benzene's formula was actually simple, and existing bonding theory could not yet accommodate the observed reactivity/isomer patterns","Because chemists lacked instruments to weigh benzene","Because benzene was too radioactive to study","Because carbon was unknown before 1931"], correct:0},
+  {q:"Structures II and III were rejected using reasoning similar to that used for structure V, meaning they:", opts:["Both gave exactly one mono-substitution product with equivalent hydrogens","Also failed to give equivalent hydrogens throughout the ring","Were never tested at all","Only failed the di-substitution test"], correct:1}
+];
+const quizHard = [
+  {q:"The full isomer-number argument eliminates candidate structures in what order?", opts:["Di-substitution test first (removes II,III,V), then mono-substitution test (removes IV)","Mono-substitution test first (removes II,III,V), then di-substitution test (removes IV), leaving I","Both tests are applied only to structure I","Molecular weight alone eliminates all but structure I"], correct:1},
+  {q:"Given cyclohexene = 28.6 kcal and the additive assumption, the calculated value for hypothetical cyclohexatriene (3 double bonds) is closest to:", opts:["49.8 kcal","55.4 kcal","85.8 kcal","36 kcal"], correct:2},
+  {q:"Benzene's resonance energy (36 kcal) is defined as the difference between:", opts:["Cyclohexene's and cyclohexadiene's heats of hydrogenation","The calculated (cyclohexatriene, 85.8 kcal) and observed (benzene, 49.8 kcal) heats of hydrogenation","The bond lengths of single and double bonds","The pressure and temperature needed for hydrogenation"], correct:1},
+  {q:"Cyclohexadiene's observed heat of hydrogenation (55.4 kcal) versus the simple doubling of cyclohexene's value (57.2 kcal) shows a small ~1.8 kcal stabilization from ordinary conjugation. This is best contrasted with benzene's case because:", opts:["Benzene shows an even larger, qualitatively different 36 kcal stabilization from full aromatic delocalization","Benzene shows no stabilization at all","Benzene and cyclohexadiene show identical stabilization","Conjugation always produces more stabilization than aromaticity"], correct:0},
+  {q:"Kekule's dynamic oscillation model (VIII/IX) differs from modern resonance theory in that Kekule's model implies:", opts:["Only one real structure ever exists","Two real, physically interconverting molecules exist in rapid equilibrium (a tautomeric view)","No bonding at all in benzene","Benzene has no double bonds"], correct:1},
+  {q:"In modern resonance theory, structures I and II (or VI and VII) are best understood as:", opts:["Two separate molecules in fast equilibrium","Contributing structures to one single, unchanging hybrid molecule","Isomers that can be physically isolated","Unrelated compounds"], correct:1},
+  {q:"A planar, cyclic, fully conjugated compound with 8 π electrons: applying 4n+2=8 gives n=1.5, so the compound is:", opts:["Aromatic","Not aromatic (fails Hückel's Rule; may be anti-aromatic)","Undefined by Hückel's Rule","Automatically non-cyclic"], correct:1},
+  {q:"A cyclic, planar, conjugated compound with 10 π electrons satisfies 4n+2=10 at:", opts:["n=1","n=2","n=2.5","n=3"], correct:1},
+  {q:"Structure V is rejected specifically because it would predict two isomeric mono-bromo products, which means structure V must contain:", opts:["Two different, non-equivalent hydrogen environments","Six identical hydrogens","No hydrogens at all","Only one carbon atom"], correct:0},
+  {q:"If benzene's bonding were truly localized (alternating single/double as in Kekule's fixed picture), X-ray diffraction should reveal:", opts:["A single uniform bond length of 1.39 Å","Two distinct bond lengths, about 1.34 Å and 1.48 Å","No measurable bonds","Bond lengths greater than 2.5 Å"], correct:1},
+  {q:"Given cyclohexene's 28.6 kcal as the 'normal' per-double-bond value, the shortfall of benzene's observed hydrogenation heat (49.8 kcal) compared to a 3-bond estimate (85.8 kcal) works out, on average per bond, to about:", opts:["36 kcal per bond","12 kcal per bond","0 kcal per bond","85.8 kcal per bond"], correct:1},
+  {q:"Why does the resonance model correctly predict only ONE isolable 1,2-dibromobenzene, unlike Kekule's own localized picture?", opts:["Because resonance treats the molecule as a single hybrid with equivalent bonds, not two really-existing, separable isomeric forms","Because resonance removes all bromine atoms","Because Kekule's picture also predicted only one isomer","Because resonance applies only to non-halogenated benzene"], correct:0},
+  {q:"The full multi-criterion aromaticity test requires, in order: cyclic + conjugated π bonds; continuous, energy-lowering p-orbital overlap (generally via planarity); and finally:", opts:["A boiling point above 80°C","A π-electron count satisfying 4n+2 for whole-number n","A minimum of ten carbon atoms","The presence of a halogen substituent"], correct:1},
+  {q:"The 36 kcal resonance energy can be understood as an energetic barrier because:", opts:["It must be overcome (lost) for an addition reaction to proceed, making addition less favorable","It has no bearing on reaction pathways","It only affects boiling point","It applies solely to substitution reactions, never addition"], correct:0},
+  {q:"The gap between Kekule's 1865 structural proposal and the ~1931 'satisfactory structure' primarily reflects a gap between understanding:", opts:["Atomic connectivity (which atoms bond to which) and electronic structure (delocalized bonding/resonance)","Benzene's boiling point and its melting point","Organic vs inorganic chemistry generally","Nothing meaningful — the delay was arbitrary"], correct:0},
+  {q:"The mono-substitution isomer test alone (one product) is insufficient to fully determine benzene's structure because:", opts:["It also requires the di-substitution isomer count (exactly three) to rule out structures like IV","It proves nothing about hydrogen equivalence","It only applies to disubstituted compounds","It contradicts the di-substitution evidence"], correct:0},
+  {q:"Based on the general benzene substitution pattern (an atom/group replaces a ring H, rest of reagent retained), Friedel-Crafts acylation with RCOCl gives a ketone because:", opts:["AlCl3 converts the ring into an alcohol","The intact acyl group (RCO–) from RCOCl attaches directly to the ring","RCOCl loses its oxygen entirely during the reaction","The reaction actually proceeds by addition, not substitution"], correct:1},
+  {q:"The KMnO4, Br2/CCl4, HI, and H2/Ni comparison table (cyclohexene vs benzene) is significant because it shows:", opts:["Four unrelated, coincidental facts about benzene","A consistent pattern across chemically different reagents, all pointing to a specially stabilized, addition-resistant ring in benzene","That benzene is more reactive than cyclohexene in every case","That cyclohexene is aromatic"], correct:1},
+  {q:"The far harsher conditions needed for benzene's hydrogenation (100–200°C, 1500 lb/in²) versus cyclohexene (25°C, 20 lb/in²) is best explained by:", opts:["Benzene having more carbon atoms","The extra activation energy needed to disrupt benzene's resonance-stabilized π system before addition can occur","Benzene being denser than cyclohexene","A random experimental error"], correct:1},
+  {q:"Compared to the 'old' localized Kekule model (predicting two 1,2-dibromobenzene isomers, VI and VII), the 'new' delocalized resonance model correctly predicts:", opts:["Four isomers","Zero isomers","Only one isomer, matching experiment","An unlimited number of isomers"], correct:2},
+  {q:"Planarity is required for aromaticity's p-orbital criterion because:", opts:["It is arbitrary and unrelated to orbital overlap","Continuous overlap requires all p orbitals to be parallel, which only a flat ring geometry permits","Planarity increases the molecular weight","Non-planar rings always have more π electrons"], correct:1},
+  {q:"With all ring carbons rendered equivalent by delocalized bonding, exactly three disubstituted isomers arise on a symmetric hexagon because the only distinguishing feature between two substituents is:", opts:["Their color","Their relative ring-position distance (adjacent, one-apart, or opposite)","Their atomic mass","Their boiling point"], correct:1},
+  {q:"The 'expected additive' 85.8 kcal calculation for cyclohexatriene assumes:", opts:["Each of the three double bonds independently contributes about 28.6 kcal, as in an isolated alkene","All double bonds contribute zero energy","Benzene has only one double bond","The molecule is non-cyclic"], correct:0},
+  {q:"Reconciling benzene's thermodynamic stability with its reactivity toward electrophiles requires recognizing that:", opts:["Stable molecules can never react","The ring is thermodynamically stabilized overall, yet its loosely-held, delocalized π electrons remain kinetically available to electrophiles","Electrophiles only attack unstable molecules","Resonance eliminates all reactivity"], correct:1},
+  {q:"A proposed C6H6 structure with a five-membered ring and exocyclic double bond should be tested, according to the text's logic, using:", opts:["Only its boiling point","Both the mono-substitution isomer count and the di-substitution isomer count","Only its color","Only NMR spectroscopy (not mentioned in the text)"], correct:1},
+  {q:"If a ring's continuous p-orbital system is interrupted by an sp3 carbon (no available p orbital), then:", opts:["The 4n+2 electron count still guarantees aromaticity","Delocalization around the full ring is broken, so the compound cannot be aromatic regardless of electron count elsewhere","The compound becomes more aromatic","sp3 carbons always contribute two π electrons"], correct:1},
+  {q:"Neither Kekule structure I nor II alone can be 'the' structure of benzene because:", opts:["They are chemically unrelated to benzene","Each implies fixed alternating bonds, predicting unequal bond lengths and extra isomers not seen experimentally; only their hybrid matches the data","Structure I has no carbon atoms","Structure II was never proposed"], correct:1},
+  {q:"The causal chain linking resonance energy to 'aromatic properties' runs:", opts:["Aromatic properties cause delocalization, which causes resonance energy","Delocalization lowers energy (resonance energy) → resists addition → favors substitution → collectively defines aromatic character","Resonance energy has no relationship to reactivity","Aromatic properties exist independently of any energy considerations"], correct:1},
+  {q:"Compared to historical isomer-counting, the orbital/Hückel approach adds explanatory power mainly by:", opts:["Simply repeating the isomer counts","Explaining WHY a particular electron count and orbital arrangement produce a genuine energy-lowering, stable system, not just cataloguing isomer numbers","Eliminating the need for any experimental data","Disproving Kekule's structure entirely"], correct:1},
+  {q:"A hypothetical planar, cyclic, fully conjugated compound with 14 π electrons: solving 4n+2=14 gives n=3, so the compound is:", opts:["Anti-aromatic","Aromatic, consistent with the 2, 6, 10, 14... series","Non-cyclic","Undetermined"], correct:1},
+  {q:"Benzene's attractiveness to electrophiles follows directly from the fact that its π electrons:", opts:["Are buried deep inside the σ-bond framework, inaccessible to reagents","Occupy diffuse clouds above and below the ring plane, outside the σ-framework and loosely held","Do not exist in benzene","Are more tightly bound than any other electrons in the molecule"], correct:1},
+  {q:"The shared driving force behind all five benzene substitution reactions (nitration, sulfonation, halogenation, and both Friedel-Crafts reactions) is:", opts:["Random chance reagent selection","Electrophilic attraction to the ring's π electrons combined with strong resistance to ring-destroying addition, favoring substitution","The requirement that benzene always loses all six hydrogens at once","A preference for reduction over oxidation"], correct:1},
+  {q:"If a compound's calculated (localized) heat of hydrogenation is 90 kcal and its measured value is 60 kcal, its resonance energy, by the same logic used for benzene, is approximately:", opts:["150 kcal","30 kcal","90 kcal","0 kcal"], correct:1},
+  {q:"Under modern resonance theory, asking 'which of VI or VII is present at a given instant' is considered a category error because:", opts:["VI and VII are real, physically distinct, rapidly-interconverting molecules","Neither VI nor VII is an actual, separately existing molecule — both are idealized contributing structures to one single hybrid","The question has a definite, provable answer","VI and VII do not involve bromine"], correct:1},
+  {q:"The fact that mono-substituted benzene products (e.g., chlorobenzene) can undergo further substitution 'of the same kind' is evidence that:", opts:["The aromatic ring is destroyed after one substitution","The full aromatic ring system survives each individual substitution step","Chlorobenzene is not derived from benzene","Substitution can only happen once per molecule"], correct:1},
+  {q:"Delocalized π bonding necessarily predicts equal C-C bond lengths because:", opts:["Each bond has the same fractional (partial) double-bond character due to evenly spread π density","Delocalization removes all π electrons from the ring","Localized bonding always gives equal bond lengths too","Bond length is unrelated to electron distribution"], correct:0},
+  {q:"Planarity appears both as an observed structural fact about benzene and as a general aromaticity criterion because, in both cases:", opts:["It has no real physical significance, just convention","Only a flat geometry allows all p orbitals to align parallel for continuous overlap around the ring","Planarity only matters for the orbital picture, not for Hückel's Rule","Non-planar molecules always satisfy 4n+2 automatically"], correct:1},
+  {q:"Benzene's resistance to three mechanistically different reagents (KMnO4 oxidation, Br2/CCl4 addition, HI addition) is best explained as:", opts:["Three unrelated coincidences","A single underlying cause — the 36 kcal aromatic stabilization that disfavors ring disruption by any of these mechanisms","Proof that benzene has no π electrons","Evidence that benzene is more reactive than cyclohexene"], correct:1},
+  {q:"Combining bond-length data (uniform 1.39 Å), thermochemical data (36 kcal resonance energy), and reactivity data (resistance to addition) together provides:", opts:["Three independent, mutually reinforcing lines of evidence for a resonance-hybrid (delocalized) benzene structure, rather than a fixed Kekule structure","No meaningful conclusion, since the three types of evidence are unrelated","Proof that benzene has no ring at all","Evidence that benzene behaves exactly like a normal, localized cyclohexatriene"], correct:0},
+  {q:"The overall reasoning pattern that identified benzene's structure moved from:", opts:["Pure orbital theory directly to isomer counting","Isomer-number (structural theory) evidence, to thermochemical stability evidence, to orbital/Hückel electronic theory, converging on a single resonance-hybrid, aromatic structure","Random guessing with no supporting evidence at any stage","A single 1825 experiment that immediately solved the structure"], correct:1}
+];
+
+const quizLevels = [
+  {id:'easy', label:'Level 1 · Easy (60)', data:quizEasy},
+  {id:'medium', label:'Level 2 · Medium (50)', data:quizMedium},
+  {id:'hard', label:'Level 3 · Hard (40)', data:quizHard}
+];
+let quizLevel = 0;
 let quizScore = 0, quizAnswered = 0;
 function shuffle(arr){
   const a = arr.slice();
@@ -761,13 +1029,17 @@ function shuffle(arr){
 }
 function buildQuiz(){
   const wrap = document.createElement('div');
+  const tabsHtml = quizLevels.map((lv,i)=>`<button data-lvl="${i}" class="${i===quizLevel?'on':''}">${lv.label}</button>`).join('');
   wrap.innerHTML = `
+    <div class="diagram-controls" id="quizLevelTabs">${tabsHtml}</div>
     <div class="quiz-header">
       <div class="quiz-score" id="quizScoreText">Score: 0 / 0</div>
       <button id="quizRestart">Restart / Reshuffle</button>
     </div>
     <div id="quizList"></div>`;
+  function currentData(){ return quizLevels[quizLevel].data; }
   function render(){
+    const quizData = currentData();
     quizScore = 0; quizAnswered = 0;
     wrap.querySelector('#quizScoreText').textContent = `Score: 0 / ${quizData.length}`;
     const list = wrap.querySelector('#quizList');
@@ -800,8 +1072,19 @@ function buildQuiz(){
       list.appendChild(card);
     });
   }
+  function bindTabs(){
+    wrap.querySelectorAll('#quizLevelTabs button').forEach(btn=>{
+      btn.onclick = ()=>{
+        quizLevel = parseInt(btn.dataset.lvl,10);
+        wrap.querySelectorAll('#quizLevelTabs button').forEach(b=>b.classList.remove('on'));
+        btn.classList.add('on');
+        render();
+      };
+    });
+  }
   setTimeout(()=>{
     render();
+    bindTabs();
     wrap.querySelector('#quizRestart').onclick = render;
   },0);
   return wrap;
@@ -814,8 +1097,8 @@ const paneDefs = [
   {id:'overview', num:'01', title:'Overview', desc:'Core laws and topics — not a lecture, just what you need to know.', build:buildOverview},
   {id:'diagrams', num:'02', title:'Interactive Diagrams', desc:'Every diagram, chart, and structure from the material — click and explore.', build:buildDiagrams},
   {id:'map', num:'03', title:'Mini Map', desc:'Click a term to display its explanation in the panel.', build:buildMap},
-  {id:'cards', num:'04', title:'Flash Cards', desc:'Flip through the full set of terms and definitions.', build:buildCards},
-  {id:'quiz', num:'05', title:'Quiz Bank', desc:'39 multiple-choice questions — answer order is randomized each time.', build:buildQuiz}
+  {id:'cards', num:'04', title:'Flash Cards', desc:'Choose a difficulty level (Easy · Medium · Hard) and flip through terms and definitions.', build:buildCards},
+  {id:'quiz', num:'05', title:'Quiz Bank', desc:'Choose a difficulty level (Easy · Medium · Hard) — answer order is randomized each time.', build:buildQuiz}
 ];
 paneDefs.forEach((p,i)=>{
   const sec = document.createElement('section');
